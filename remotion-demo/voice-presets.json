@@ -5,7 +5,8 @@
     "speaker": 5,
     "length_scale": 0.92,
     "license": "LibriTTS, CC BY 4.0 (credit: Voice: Piper LibriTTS (CC BY 4.0))",
-    "sample": "public/audio/voice-samples/en-male-narrator.wav"
+    "sample": "public/audio/voice-samples/en-male-narrator.wav",
+    "skill": ".claude/skills/voice-en-male"
   },
   "vi-vais1000": {
     "description": "Earlier Vietnamese Piper voice (one speaker, with tones). Replaced by vi-truc-ly; needs the phonetic narration from git history.",
@@ -20,6 +21,7 @@
     "engine": "vieneu",
     "voice": "Trúc Ly",
     "license": "VieNeu-TTS, Apache 2.0 (credit: Giọng đọc: VieNeu-TTS)",
-    "sample": "public/audio/voice-samples/vi-truc-ly.wav"
+    "sample": "public/audio/voice-samples/vi-truc-ly.wav",
+    "skill": ".claude/skills/voice-vi-female"
   }
 }

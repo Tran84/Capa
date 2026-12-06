@@ -9,3 +9,6 @@ out
 # Python env and downloaded TTS voices (fetched by scripts/download-voices.sh).
 .venv
 voices
+.venv-vieneu
+.venv-asr
+takes

@@ -26,3 +26,8 @@ Installed with `npm install` (dependencies in `package.json`) plus agent skills 
 | 20 | Audio & publishing | FFmpeg | system binary (`ffmpeg`, e.g. `apt-get install -y ffmpeg`) |
 
 Setup on a fresh machine: `npm install`, and install `ffmpeg` from the OS package manager.
+
+Own skills, in `.claude/skills/`:
+
+- `voice-en-male`: English male voice-over (Piper LibriTTS, preset `en-male-narrator`).
+- `voice-vi-female`: Vietnamese female voice-over (VieNeu-TTS "Trúc Ly", preset `vi-truc-ly`), with Whisper checks and retakes.
