@@ -173,7 +173,7 @@ export const CONTENT: Record<Lang, GuideContent> = {
       line2: "One finished video.",
       stats: "20 repos · 6 layers · 1 render command",
       credit:
-        "github.com/Tran84 · Made with Remotion · Voice: Piper LibriTTS (CC BY 4.0)",
+        "Capa · Made with Remotion · Voice: Piper LibriTTS (CC BY 4.0)",
     },
   },
   vi: {
@@ -285,7 +285,7 @@ export const CONTENT: Record<Lang, GuideContent> = {
       line2: "Một video hoàn chỉnh.",
       stats: "20 repo · 6 lớp · 1 lệnh render",
       credit:
-        "github.com/Tran84 · Làm bằng Remotion · Giọng đọc: Piper VAIS-1000 (CC BY 4.0)",
+        "Capa · Làm bằng Remotion · Giọng đọc: Piper VAIS-1000 (CC BY 4.0)",
     },
   },
 };

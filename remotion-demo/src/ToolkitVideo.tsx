@@ -55,7 +55,7 @@ export const ToolkitVideo = () => {
         <OutroScene
           name="Outro"
           headline="Sẵn sàng dựng video!"
-          caption="Render bằng Remotion · Tran84"
+          caption="Render bằng Remotion · Capa"
           style={{
             backgroundColor: "#ffb020",
             flexDirection: "column",
