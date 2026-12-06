@@ -285,7 +285,7 @@ export const CONTENT: Record<Lang, GuideContent> = {
       line2: "Một video hoàn chỉnh.",
       stats: "20 repo · 6 lớp · 1 lệnh render",
       credit:
-        "Capa · Làm bằng Remotion · Giọng đọc: Piper VAIS-1000 (CC BY 4.0)",
+        "Capa · Làm bằng Remotion · Giọng đọc: VieNeu-TTS · Trúc Ly",
     },
   },
 };

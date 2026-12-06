@@ -8,11 +8,18 @@
     "sample": "public/audio/voice-samples/en-male-narrator.wav"
   },
   "vi-vais1000": {
-    "description": "Vietnamese voice used in the RepoGuideVi video (one speaker, with tones).",
+    "description": "Earlier Vietnamese Piper voice (one speaker, with tones). Replaced by vi-truc-ly; needs the phonetic narration from git history.",
     "model": "voices/vi_VN-vais1000-medium.onnx",
     "speaker": null,
     "length_scale": 1.0,
     "license": "VAIS-1000, CC BY 4.0 (credit: Giọng đọc: Piper VAIS-1000 (CC BY 4.0))",
     "sample": null
+  },
+  "vi-truc-ly": {
+    "description": "Vietnamese voice used in the RepoGuideVi video. Fewest errors of the 25 VieNeu voices in an ASR test; reads English terms naturally.",
+    "engine": "vieneu",
+    "voice": "Trúc Ly",
+    "license": "VieNeu-TTS, Apache 2.0 (credit: Giọng đọc: VieNeu-TTS)",
+    "sample": "public/audio/voice-samples/vi-truc-ly.wav"
   }
 }

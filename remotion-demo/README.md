@@ -20,15 +20,19 @@ In a sandbox that blocks `remotion.media`, point Remotion at a local headless Ch
 
 `RepoGuide` has an English voice-over, a synthesized music bed and sound effects (whoosh on scene changes, pops as cards appear, keyboard clicks while commands type, chimes on the title and outro).
 
-- Voice-over: the spoken text of every clip is in `src/guide/narration.json` (English) and `src/guide/narration-vi.json` (Vietnamese, with English names spelled
-  phonetically so the Vietnamese voice reads them naturally). `scripts/generate-voice.py` turns each into `public/audio/voice/` or `public/audio/voice-vi/`
-  with Piper TTS and writes the clip lengths to `src/guide/narration-timing*.json`. Scene lengths and the moment each card appears follow those lengths
+- Voice-over: the spoken text of every clip is in `src/guide/narration.json` (English) and `src/guide/narration-vi.json` (Vietnamese, keeping the original English names).
+  `scripts/generate-voice.py` (Piper TTS, English) and `scripts/generate-voice-vieneu.py` (VieNeu-TTS, Vietnamese) turn them into
+  `public/audio/voice/` and `public/audio/voice-vi/` and write the clip lengths to `src/guide/narration-timing*.json`. Scene lengths and the moment each card appears follow those lengths
   (`src/guide/timing.ts`), so after editing the narration, re-run the script and re-render.
 - Voices: `scripts/download-voices.sh` downloads them into `voices/` (not committed):
   - English `en-us-libritts-high` (LibriTTS, CC BY 4.0); the video uses speaker 5 at length scale 0.92,
     saved as the preset `en-male-narrator` in `voice-presets.json` (sample: `public/audio/voice-samples/en-male-narrator.wav`).
     Reuse it with `.venv/bin/python scripts/generate-voice.py --preset en-male-narrator --narration <file> --timing <file> --out <dir>`.
-  - Vietnamese `vi_VN-vais1000-medium` (VAIS-1000, CC BY 4.0), one speaker, with tones.
+  - Vietnamese: VieNeu-TTS v3 Turbo (Apache 2.0), voice "Trúc Ly", saved as the preset `vi-truc-ly`. It had the fewest errors of the
+    25 VieNeu voices when transcribed back with Whisper, and reads English terms such as GSAP and Three.js correctly. Setup:
+    `python3 -m venv .venv-vieneu && .venv-vieneu/bin/pip install -r requirements-vieneu.txt`, then
+    `.venv-vieneu/bin/python scripts/generate-voice-vieneu.py` (add clip ids to redo only those). The model downloads from Hugging Face.
+    The earlier Piper voice `vi_VN-vais1000-medium` (preset `vi-vais1000`) needed phonetic spellings; that narration is in git history.
 - Setup: `python3 -m venv .venv && .venv/bin/pip install -r requirements.txt && ./scripts/download-voices.sh`.
   Usage examples for both languages are at the top of `scripts/generate-voice.py`.
 - Music and effects: generated from code, not samples, by `scripts/generate-audio.py` (needs numpy and ffmpeg) into `public/audio/`.
