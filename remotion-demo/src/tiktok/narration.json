@@ -1,5 +1,5 @@
 {
-  "hook": "Ba mươi skill giúp AI tự làm video từ A tới Z. Mình gom tất cả vào một màn hình, chia làm ba nhóm: Remotion, GSAP và Motion.",
+  "hook": "Ba mươi skill giúp Claude AI tự làm video từ A tới Z. Mình gom tất cả vào một màn hình, chia làm ba nhóm: Remotion, GSAP và Motion.",
 
   "remotion": "Nhóm đầu tiên: mười bốn skill Remotion, để viết video bằng React.",
   "remotion-create": "Create tạo một dự án video mới, có sẵn cấu trúc và lệnh chạy.",
@@ -38,5 +38,5 @@
   "motion-upgrade": "Upgrade nâng cấp Motion, hoặc chuyển từ Framer Motion sang Motion.",
 
   "outro": "Đó là toàn bộ ba mươi skill, gom trong một màn hình.",
-  "cta": "Ba mươi skill mình để trong phần bình luận. Lưu lại và theo dõi để xem cách dùng từng skill nhé."
+  "cta": "Cách cài đặt ba mươi skill, mình để trong phần bình luận. Lưu lại và theo dõi để xem cách dùng từng skill nhé."
 }

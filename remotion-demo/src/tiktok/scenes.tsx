@@ -87,10 +87,10 @@ export const IntroScene = ({ starts }: { readonly starts: Starts }) => {
       <Audio name="Riser" src={SFX.riser} volume={0.5} />
       <Voice id="hook" at={starts.hook} />
       <Title
-        kicker="BỘ SKILL LÀM VIDEO BẰNG AI"
+        kicker="BỘ SKILL CHO CLAUDE AI"
         title={
           <>
-            {TOTAL_SKILLS} skill giúp AI
+            {TOTAL_SKILLS} skill giúp Claude AI
             <br />
             tự làm video
             <br />
@@ -302,7 +302,7 @@ export const OverviewScene = ({ starts }: { readonly starts: Starts }) => {
       <Voice id="cta" at={starts.cta} />
       <Audio name="Chime" src={SFX.chime} from={starts.cta} volume={0.45} />
       <Title
-        kicker="BỘ SKILL LÀM VIDEO BẰNG AI"
+        kicker="BỘ SKILL CHO CLAUDE AI"
         title={
           <>
             {TOTAL_SKILLS} skill <span style={{ color: COLORS.dim }}>·</span> 1 màn hình
@@ -357,7 +357,7 @@ export const OverviewScene = ({ starts }: { readonly starts: Starts }) => {
           borderRadius: 999,
         }}
       >
-        {TOTAL_SKILLS} skill mình để ở phần bình luận ↓
+        Cài đặt {TOTAL_SKILLS} skill mình để trong phần bình luận ↓
       </Interactive.Div>
     </Frame>
   );
