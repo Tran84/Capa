@@ -63,7 +63,8 @@ done
 ```
 
 If a clip still fails after three takes, reword it (a different word order usually fixes it).
-Known weak spots: "Plugins" can sound like "Blơ-gin"; "FFmpeg" is read the Vietnamese way.
+Whisper can invent a whole unrelated sentence for a very short clip (under about 1 s);
+check such a clip again before retaking it. Known weak spots: "Plugins" can sound like "Blơ-gin"; "FFmpeg" is read the Vietnamese way.
 
 ## Use in Remotion
 
