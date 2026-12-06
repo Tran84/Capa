@@ -13,3 +13,9 @@ A 1920×1080, 30 fps, ~8.3 s sample video: intro → six toolkit layers → outr
 Inter and JetBrains Mono are bundled in `public/fonts/`, so rendering needs no Google Fonts access.
 In a sandbox that blocks `remotion.media`, point Remotion at a local headless Chromium:
 `npx remotion render ToolkitVideo out/toolkit-video.mp4 --browser-executable=/path/to/chrome-headless-shell`.
+
+## Audio
+
+`RepoGuide` has a synthesized music bed and sound effects (whoosh on scene changes, pops as cards appear, keyboard clicks while commands type, chimes on the title and outro).
+They are generated from code, not samples, by `scripts/generate-audio.py` (needs numpy and ffmpeg) into `public/audio/`.
+There is no voice-over yet.

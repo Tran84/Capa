@@ -1,102 +1,221 @@
-import {AbsoluteFill, Easing, interpolate, useCurrentFrame, useVideoConfig} from 'remotion';
-import {fontFamily, monoFamily} from '../fonts';
-import {clamp, COLORS} from './theme';
+import {
+  AbsoluteFill,
+  Easing,
+  interpolate,
+  useCurrentFrame,
+  useVideoConfig,
+} from "remotion";
+import { Audio } from "@remotion/media";
+import { fontFamily, monoFamily } from "../fonts";
+import { SceneWhoosh, SFX } from "./sounds";
+import { clamp, COLORS } from "./theme";
 
 export type Repo = {
-	readonly number: number;
-	readonly name: string;
-	readonly repo: string;
-	readonly role: string;
+  readonly number: number;
+  readonly name: string;
+  readonly repo: string;
+  readonly role: string;
 };
 
 type Props = {
-	readonly layer: number;
-	readonly title: string;
-	readonly summary: string;
-	readonly color: string;
-	readonly repos: readonly Repo[];
+  readonly layer: number;
+  readonly title: string;
+  readonly summary: string;
+  readonly color: string;
+  readonly repos: readonly Repo[];
 };
 
-const RepoRow = ({index, repo, color, compact}: {readonly index: number; readonly repo: Repo; readonly color: string; readonly compact: boolean}) => {
-	const frame = useCurrentFrame();
-	const {fps} = useVideoConfig();
-	const start = 0.7 * fps + index * 0.35 * fps;
+const RepoRow = ({
+  index,
+  repo,
+  color,
+  compact,
+}: {
+  readonly index: number;
+  readonly repo: Repo;
+  readonly color: string;
+  readonly compact: boolean;
+}) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const start = 0.7 * fps + index * 0.35 * fps;
 
-	return (
-		<div
-			style={{
-				display: 'flex',
-				alignItems: 'center',
-				gap: 36,
-				padding: compact ? '14px 36px' : '22px 40px',
-				borderRadius: 26,
-				backgroundColor: COLORS.card,
-				opacity: interpolate(frame, [start, start + 0.35 * fps], [0, 1], clamp),
-				translate: interpolate(frame, [start, start + 0.7 * fps], ['-80px 0px', '0px 0px'], {...clamp, easing: Easing.spring({damping: 200})}),
-			}}
-		>
-			<div
-				style={{
-					flexShrink: 0,
-					width: compact ? 72 : 84,
-					height: compact ? 72 : 84,
-					borderRadius: compact ? 36 : 42,
-					backgroundColor: color,
-					color: COLORS.bg,
-					fontFamily,
-					fontWeight: 800,
-					fontSize: compact ? 34 : 40,
-					display: 'flex',
-					justifyContent: 'center',
-					alignItems: 'center',
-				}}
-			>
-				{repo.number}
-			</div>
-			<div style={{display: 'flex', flexDirection: 'column', gap: 6}}>
-				<div style={{display: 'flex', alignItems: 'baseline', gap: 24}}>
-					<span style={{fontFamily, fontWeight: 700, fontSize: compact ? 44 : 48, color: COLORS.text}}>{repo.name}</span>
-					<span style={{fontFamily: monoFamily, fontSize: compact ? 26 : 28, color: COLORS.dim}}>{repo.repo}</span>
-				</div>
-				<div style={{fontFamily, fontSize: compact ? 32 : 36, color: COLORS.muted}}>{repo.role}</div>
-			</div>
-		</div>
-	);
+  return (
+    <>
+      <Audio
+        name={`Pop ${repo.name}`}
+        src={SFX.pop}
+        from={Math.round(start)}
+        volume={0.6}
+      />
+      <div
+        style={{
+          display: "flex",
+          alignItems: "center",
+          gap: 36,
+          padding: compact ? "14px 36px" : "22px 40px",
+          borderRadius: 26,
+          backgroundColor: COLORS.card,
+          opacity: interpolate(
+            frame,
+            [start, start + 0.35 * fps],
+            [0, 1],
+            clamp,
+          ),
+          translate: interpolate(
+            frame,
+            [start, start + 0.7 * fps],
+            ["-80px 0px", "0px 0px"],
+            { ...clamp, easing: Easing.spring({ damping: 200 }) },
+          ),
+        }}
+      >
+        <div
+          style={{
+            flexShrink: 0,
+            width: compact ? 72 : 84,
+            height: compact ? 72 : 84,
+            borderRadius: compact ? 36 : 42,
+            backgroundColor: color,
+            color: COLORS.bg,
+            fontFamily,
+            fontWeight: 800,
+            fontSize: compact ? 34 : 40,
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+          }}
+        >
+          {repo.number}
+        </div>
+        <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+          <div style={{ display: "flex", alignItems: "baseline", gap: 24 }}>
+            <span
+              style={{
+                fontFamily,
+                fontWeight: 700,
+                fontSize: compact ? 44 : 48,
+                color: COLORS.text,
+              }}
+            >
+              {repo.name}
+            </span>
+            <span
+              style={{
+                fontFamily: monoFamily,
+                fontSize: compact ? 26 : 28,
+                color: COLORS.dim,
+              }}
+            >
+              {repo.repo}
+            </span>
+          </div>
+          <div
+            style={{
+              fontFamily,
+              fontSize: compact ? 32 : 36,
+              color: COLORS.muted,
+            }}
+          >
+            {repo.role}
+          </div>
+        </div>
+      </div>
+    </>
+  );
 };
 
-export const LayerScene = ({layer, title, summary, color, repos}: Props) => {
-	const frame = useCurrentFrame();
-	const {fps} = useVideoConfig();
-	// Layers with many repos use tighter rows so the whole list fits in the frame.
-	const compact = repos.length > 3;
+export const LayerScene = ({ layer, title, summary, color, repos }: Props) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  // Layers with many repos use tighter rows so the whole list fits in the frame.
+  const compact = repos.length > 3;
 
-	return (
-		<AbsoluteFill style={{backgroundColor: COLORS.bg, padding: '60px 160px', flexDirection: 'column', justifyContent: 'center'}}>
-			<div style={{display: 'flex', alignItems: 'center', gap: 24, opacity: interpolate(frame, [0, 0.4 * fps], [0, 1], clamp)}}>
-				<div style={{width: 56, height: 12, borderRadius: 6, backgroundColor: color}} />
-				<div style={{fontFamily, fontWeight: 700, fontSize: 36, letterSpacing: 5, color}}>LỚP {layer} / 6</div>
-			</div>
-			<div
-				style={{
-					fontFamily,
-					fontWeight: 800,
-					fontSize: 96,
-					color: COLORS.text,
-					marginTop: 14,
-					opacity: interpolate(frame, [0.1 * fps, 0.6 * fps], [0, 1], clamp),
-					translate: interpolate(frame, [0.1 * fps, 0.9 * fps], ['0px 40px', '0px 0px'], {...clamp, easing: Easing.spring({damping: 200})}),
-				}}
-			>
-				{title}
-			</div>
-			<div style={{fontFamily, fontSize: 42, color: COLORS.muted, marginTop: 8, marginBottom: compact ? 32 : 44, opacity: interpolate(frame, [0.3 * fps, 0.8 * fps], [0, 1], clamp)}}>
-				{summary}
-			</div>
-			<div style={{display: 'flex', flexDirection: 'column', gap: compact ? 14 : 20}}>
-				{repos.map((repo, i) => (
-					<RepoRow key={repo.repo} index={i} repo={repo} color={color} compact={compact} />
-				))}
-			</div>
-		</AbsoluteFill>
-	);
+  return (
+    <AbsoluteFill
+      style={{
+        backgroundColor: COLORS.bg,
+        padding: "60px 160px",
+        flexDirection: "column",
+        justifyContent: "center",
+      }}
+    >
+      <SceneWhoosh />
+      <div
+        style={{
+          display: "flex",
+          alignItems: "center",
+          gap: 24,
+          opacity: interpolate(frame, [0, 0.4 * fps], [0, 1], clamp),
+        }}
+      >
+        <div
+          style={{
+            width: 56,
+            height: 12,
+            borderRadius: 6,
+            backgroundColor: color,
+          }}
+        />
+        <div
+          style={{
+            fontFamily,
+            fontWeight: 700,
+            fontSize: 36,
+            letterSpacing: 5,
+            color,
+          }}
+        >
+          LỚP {layer} / 6
+        </div>
+      </div>
+      <div
+        style={{
+          fontFamily,
+          fontWeight: 800,
+          fontSize: 96,
+          color: COLORS.text,
+          marginTop: 14,
+          opacity: interpolate(frame, [0.1 * fps, 0.6 * fps], [0, 1], clamp),
+          translate: interpolate(
+            frame,
+            [0.1 * fps, 0.9 * fps],
+            ["0px 40px", "0px 0px"],
+            { ...clamp, easing: Easing.spring({ damping: 200 }) },
+          ),
+        }}
+      >
+        {title}
+      </div>
+      <div
+        style={{
+          fontFamily,
+          fontSize: 42,
+          color: COLORS.muted,
+          marginTop: 8,
+          marginBottom: compact ? 32 : 44,
+          opacity: interpolate(frame, [0.3 * fps, 0.8 * fps], [0, 1], clamp),
+        }}
+      >
+        {summary}
+      </div>
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          gap: compact ? 14 : 20,
+        }}
+      >
+        {repos.map((repo, i) => (
+          <RepoRow
+            key={repo.repo}
+            index={i}
+            repo={repo}
+            color={color}
+            compact={compact}
+          />
+        ))}
+      </div>
+    </AbsoluteFill>
+  );
 };
