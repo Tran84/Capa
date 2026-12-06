@@ -1,4 +1,5 @@
-import { Composition, Folder } from "remotion";
+import { Composition, Folder, Still } from "remotion";
+import { Avatar } from "./brand/Avatar";
 import { IntroScene } from "./IntroScene";
 import { LayersScene } from "./LayersScene";
 import { OutroScene } from "./OutroScene";
@@ -45,6 +46,18 @@ export const RemotionRoot: React.FC = () => {
         fps={30}
         durationInFrames={250}
       />
+      <Folder name="Brand">
+        {(["ring", "wordmark", "monogram"] as const).map((variant) => (
+          <Still
+            key={variant}
+            id={`Avatar-${variant}`}
+            component={Avatar}
+            width={1080}
+            height={1080}
+            defaultProps={{ variant }}
+          />
+        ))}
+      </Folder>
       <Folder name="Scenes">
         <Composition
           id="Intro"
