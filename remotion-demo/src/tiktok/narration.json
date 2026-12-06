@@ -1,7 +1,42 @@
 {
-  "hook": "Ba mươi skill giúp AI tự làm video, gom trong một màn hình.",
-  "remotion": "Mười bốn skill Remotion: tạo dự án, dựng cảnh, phụ đề và xuất video.",
-  "gsap": "Tám skill GSAP: timeline, cuộn trang, plugin và tối ưu cho mượt.",
-  "motion": "Tám skill Motion: lò xo, chuyển cảnh và khối dựng sẵn.",
-  "cta": "Lưu lại video này, và theo dõi để xem cách dùng từng skill."
+  "hook": "Ba mươi skill giúp AI tự làm video từ A tới Z. Mình gom tất cả vào một màn hình, chia làm ba nhóm: Remotion, GSAP và Motion.",
+
+  "remotion": "Nhóm đầu tiên: mười bốn skill Remotion, để viết video bằng React.",
+  "remotion-create": "Create tạo một dự án video mới, có sẵn cấu trúc và lệnh chạy.",
+  "remotion-best-practices": "Best practices là cổng vào, chỉ cho AI nên đọc skill nào trước.",
+  "remotion-markup": "Markup dạy cách làm nội dung, hiệu ứng và chuyển động cho từng cảnh.",
+  "remotion-captions": "Captions nhận dạng giọng nói, rồi hiển thị và tạo hiệu ứng cho phụ đề.",
+  "remotion-elements": "Elements cài các khối dựng sẵn như tiêu đề, nền, biểu đồ và kiểu phụ đề.",
+  "remotion-interactivity": "Interactivity sắp xếp mã để bạn chỉnh từng lớp ngay trong Studio.",
+  "remotion-studio": "Studio mở trình xem trước, để xem và chỉnh video trực tiếp.",
+  "remotion-render": "Render xuất video ra MP4, ảnh tĩnh, hoặc dòng thời gian để dựng tiếp.",
+  "remotion-multimedia": "Multimedia dùng Mediabunny để đọc, cắt và chuyển mã video, âm thanh.",
+  "remotion-maps": "Maps làm bản đồ chuyển động, như đường bay hay hành trình.",
+  "remotion-saas": "SaaS hướng dẫn xây một ứng dụng web tạo video bằng Remotion.",
+  "remotion-docs": "Docs tra cứu tài liệu chính thức khi AI cần kiểm tra cách dùng.",
+  "remotion-license": "License giải thích giấy phép, và khi nào cần mua bản quyền.",
+  "remotion-upgrade": "Upgrade nâng cấp Remotion và các gói đi kèm lên bản mới.",
+
+  "gsap": "Nhóm thứ hai: tám skill GSAP, thư viện chuyển động rất mạnh cho web.",
+  "gsap-core": "Core là nền tảng: tween, easing, thời lượng và stagger.",
+  "gsap-timeline": "Timeline sắp xếp nhiều chuyển động nối tiếp nhau, đúng nhịp.",
+  "gsap-scrolltrigger": "ScrollTrigger cho chuyển động chạy theo thanh cuộn trang.",
+  "gsap-plugins": "Plugins hướng dẫn các plugin như Flip, Draggable, SplitText và vẽ SVG.",
+  "gsap-react": "React dùng hook useGSAP, và dọn dẹp gọn gàng khi gỡ thành phần.",
+  "gsap-frameworks": "Frameworks dùng GSAP với Vue, Nuxt và Svelte.",
+  "gsap-utils": "Utils là các hàm tiện ích như clamp, random và snap.",
+  "gsap-performance": "Performance giúp chuyển động mượt, không bị giật.",
+
+  "motion": "Nhóm cuối: tám skill Motion, chuyển động cho React, Vue và JavaScript.",
+  "motion-motion": "Motion là điểm bắt đầu, chọn đúng skill cho từng việc.",
+  "motion-animate": "Animate thêm hoặc sửa chuyển động: rê chuột, cuộn trang, bố cục và kéo thả.",
+  "motion-add-component": "Add component thêm khối có sẵn như carousel, tabs hay marquee.",
+  "motion-css-spring": "CSS spring tạo đường cong lò xo bằng CSS thuần.",
+  "motion-transition-preview": "Transition preview cho bạn xem và chỉnh cảm giác của chuyển cảnh.",
+  "motion-performance-audit": "Performance audit chấm điểm hiệu năng chuyển động và sửa chỗ giật.",
+  "motion-docs": "Docs tra cứu API và ví dụ của Motion.",
+  "motion-upgrade": "Upgrade nâng cấp Motion, hoặc chuyển từ Framer Motion sang Motion.",
+
+  "outro": "Đó là toàn bộ ba mươi skill, gom trong một màn hình.",
+  "cta": "Ba mươi skill mình để trong phần bình luận. Lưu lại và theo dõi để xem cách dùng từng skill nhé."
 }
