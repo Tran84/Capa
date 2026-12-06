@@ -6,10 +6,10 @@ import { COLORS } from "../guide/theme";
 // so everything important sits inside the central circle.
 export type AvatarVariant = "ring" | "wordmark" | "monogram";
 
-const RING_COLORS = [COLORS.skills, COLORS.design, COLORS.animation, COLORS.video, COLORS.three, COLORS.audio];
+export const RING_COLORS = [COLORS.skills, COLORS.design, COLORS.animation, COLORS.video, COLORS.three, COLORS.audio];
 
-// A "C" made of six coloured arcs (one per toolkit layer) around a play button.
-const Ring = () => {
+// The Capo AI mark: a "C" made of six coloured arcs (one per toolkit layer) around a play button.
+export const RingLogo = ({ size }: { readonly size: number }) => {
   const cx = 540;
   const cy = 540;
   const r = 330;
@@ -20,27 +20,24 @@ const Ring = () => {
     return `${cx + r * Math.cos(rad)} ${cy + r * Math.sin(rad)}`;
   };
   return (
-    <AbsoluteFill style={{ backgroundColor: COLORS.bg }}>
-      <svg width={1080} height={1080}>
-        {RING_COLORS.map((color, i) => {
-          const a0 = gapDeg / 2 + i * sweep + 2;
-          const a1 = a0 + sweep - 4;
-          return (
-            <path
-              key={color}
-              d={`M ${point(a0)} A ${r} ${r} 0 0 1 ${point(a1)}`}
-              stroke={color}
-              strokeWidth={110}
-              fill="none"
-              strokeLinecap="butt"
-            />
-          );
-        })}
-        <path d="M 470 400 L 470 680 L 690 540 Z" fill={COLORS.text} stroke={COLORS.text} strokeWidth={36} strokeLinejoin="round" />
-      </svg>
-    </AbsoluteFill>
+    <svg width={size} height={size} viewBox="0 0 1080 1080">
+      {RING_COLORS.map((color, i) => {
+        const a0 = gapDeg / 2 + i * sweep + 2;
+        const a1 = a0 + sweep - 4;
+        return (
+          <path key={color} d={`M ${point(a0)} A ${r} ${r} 0 0 1 ${point(a1)}`} stroke={color} strokeWidth={110} fill="none" />
+        );
+      })}
+      <path d="M 470 400 L 470 680 L 690 540 Z" fill={COLORS.text} stroke={COLORS.text} strokeWidth={36} strokeLinejoin="round" />
+    </svg>
   );
 };
+
+const Ring = () => (
+  <AbsoluteFill style={{ backgroundColor: COLORS.bg }}>
+    <RingLogo size={1080} />
+  </AbsoluteFill>
+);
 
 const Wordmark = () => (
   <AbsoluteFill

@@ -1,5 +1,6 @@
 import { Composition, Folder, Still } from "remotion";
 import { Avatar } from "./brand/Avatar";
+import { FacebookCover } from "./brand/Cover";
 import { IntroScene } from "./IntroScene";
 import { LayersScene } from "./LayersScene";
 import { OutroScene } from "./OutroScene";
@@ -57,6 +58,7 @@ export const RemotionRoot: React.FC = () => {
             defaultProps={{ variant }}
           />
         ))}
+        <Still id="FacebookCover" component={FacebookCover} width={1640} height={624} />
       </Folder>
       <Folder name="Scenes">
         <Composition
