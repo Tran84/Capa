@@ -25,7 +25,9 @@ In a sandbox that blocks `remotion.media`, point Remotion at a local headless Ch
   with Piper TTS and writes the clip lengths to `src/guide/narration-timing*.json`. Scene lengths and the moment each card appears follow those lengths
   (`src/guide/timing.ts`), so after editing the narration, re-run the script and re-render.
 - Voices: `scripts/download-voices.sh` downloads them into `voices/` (not committed):
-  - English `en-us-libritts-high` (LibriTTS, CC BY 4.0); the video uses speaker 5 at length scale 0.92.
+  - English `en-us-libritts-high` (LibriTTS, CC BY 4.0); the video uses speaker 5 at length scale 0.92,
+    saved as the preset `en-male-narrator` in `voice-presets.json` (sample: `public/audio/voice-samples/en-male-narrator.wav`).
+    Reuse it with `.venv/bin/python scripts/generate-voice.py --preset en-male-narrator --narration <file> --timing <file> --out <dir>`.
   - Vietnamese `vi_VN-vais1000-medium` (VAIS-1000, CC BY 4.0), one speaker, with tones.
 - Setup: `python3 -m venv .venv && .venv/bin/pip install -r requirements.txt && ./scripts/download-voices.sh`.
   Usage examples for both languages are at the top of `scripts/generate-voice.py`.

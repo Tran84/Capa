@@ -1,0 +1,18 @@
+{
+  "en-male-narrator": {
+    "description": "English male narrator used in the RepoGuide video. Clear, calm, low noise floor.",
+    "model": "voices/en-us-libritts-high.onnx",
+    "speaker": 5,
+    "length_scale": 0.92,
+    "license": "LibriTTS, CC BY 4.0 (credit: Voice: Piper LibriTTS (CC BY 4.0))",
+    "sample": "public/audio/voice-samples/en-male-narrator.wav"
+  },
+  "vi-vais1000": {
+    "description": "Vietnamese voice used in the RepoGuideVi video (one speaker, with tones).",
+    "model": "voices/vi_VN-vais1000-medium.onnx",
+    "speaker": null,
+    "length_scale": 1.0,
+    "license": "VAIS-1000, CC BY 4.0 (credit: Giọng đọc: Piper VAIS-1000 (CC BY 4.0))",
+    "sample": null
+  }
+}

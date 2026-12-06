@@ -8,9 +8,9 @@ Setup (from the project root):
     python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
     ./scripts/download-voices.sh
 
-English (the current video):
+Saved voices live in voice-presets.json. English (the current video):
 
-    .venv/bin/python scripts/generate-voice.py voices/en-us-libritts-high.onnx --speaker 5 --length-scale 0.92
+    .venv/bin/python scripts/generate-voice.py --preset en-male-narrator
 
 Vietnamese (vi_VN-vais1000-medium, one speaker):
 
@@ -54,13 +54,24 @@ def trim_and_normalize(samples, sr):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("model", help="path to a Piper .onnx voice")
+    parser.add_argument("model", nargs="?", help="path to a Piper .onnx voice (or use --preset)")
+    parser.add_argument("--preset", help="a saved voice from voice-presets.json, e.g. en-male-narrator")
     parser.add_argument("--speaker", type=int, help="speaker id, for multi-speaker voices (LibriTTS: 5 is a clear male voice)")
     parser.add_argument("--length-scale", type=float, default=1.0, help="below 1 speaks faster, above 1 slower")
     parser.add_argument("--narration", default=NARRATION)
     parser.add_argument("--timing", default=TIMING)
     parser.add_argument("--out", default=OUT)
     args = parser.parse_args()
+    if args.preset:
+        with open(os.path.join(ROOT, "voice-presets.json"), encoding="utf-8") as f:
+            preset = json.load(f)[args.preset]
+        args.model = args.model or os.path.join(ROOT, preset["model"])
+        if args.speaker is None:
+            args.speaker = preset["speaker"]
+        if args.length_scale == 1.0:
+            args.length_scale = preset["length_scale"]
+    if not args.model:
+        parser.error("give a model path or --preset")
 
     os.makedirs(args.out, exist_ok=True)
     with open(args.narration, encoding="utf-8") as f:
