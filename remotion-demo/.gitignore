@@ -5,3 +5,7 @@ dist
 
 # Ignore the output video from Git but not videos you import into src/.
 out
+
+# Python env and downloaded TTS voices (fetched by scripts/download-voices.sh).
+.venv
+voices

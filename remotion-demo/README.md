@@ -19,6 +19,11 @@ In a sandbox that blocks `remotion.media`, point Remotion at a local headless Ch
 `RepoGuide` has an English voice-over, a synthesized music bed and sound effects (whoosh on scene changes, pops as cards appear, keyboard clicks while commands type, chimes on the title and outro).
 
 - Voice-over: the text of every clip is in `src/guide/narration.json`. `scripts/generate-voice.py` turns it into `public/audio/voice/*.wav` with Piper TTS
-  (voice `en-us-libritts-high`, speaker 5, LibriTTS, CC BY 4.0) and writes the clip lengths to `src/guide/narration-timing.json`.
-  Scene lengths and the moment each card appears follow those lengths (`src/guide/timing.ts`), so after editing the narration, re-run the script and re-render.
+  and writes the clip lengths to `src/guide/narration-timing.json`. Scene lengths and the moment each card appears follow those lengths
+  (`src/guide/timing.ts`), so after editing the narration, re-run the script and re-render.
+- Voices: `scripts/download-voices.sh` downloads them into `voices/` (not committed):
+  - English `en-us-libritts-high` (LibriTTS, CC BY 4.0); the video uses speaker 5 at length scale 0.92.
+  - Vietnamese `vi_VN-vais1000-medium` (VAIS-1000, CC BY 4.0), one speaker, with tones.
+- Setup: `python3 -m venv .venv && .venv/bin/pip install -r requirements.txt && ./scripts/download-voices.sh`.
+  Usage examples for both languages are at the top of `scripts/generate-voice.py`.
 - Music and effects: generated from code, not samples, by `scripts/generate-audio.py` (needs numpy and ffmpeg) into `public/audio/`.

@@ -1,16 +1,24 @@
-"""Generate the English voice-over clips for the RepoGuide video with Piper TTS.
+"""Generate the voice-over clips for the RepoGuide video with Piper TTS.
 
-Reads src/guide/narration.json ({clip id: text}), writes one WAV per clip to
-public/audio/voice/ and the clip lengths in seconds to src/guide/narration-timing.json,
-which the video uses to time its scenes.
+Reads a narration file ({clip id: text}), writes one WAV per clip and the clip lengths
+in seconds to a timing file, which the video uses to time its scenes.
 
-Requires `pip install piper-tts numpy` and the Piper voice "en-us-libritts-high"
-(LibriTTS, CC BY 4.0), e.g. from
-https://github.com/rhasspy/piper/releases/download/v0.0.2/voice-en-us-libritts-high.tar.gz
+Setup (from the project root):
 
-    python scripts/generate-voice.py path/to/en-us-libritts-high.onnx
+    python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+    ./scripts/download-voices.sh
+
+English (the current video):
+
+    .venv/bin/python scripts/generate-voice.py voices/en-us-libritts-high.onnx --speaker 5 --length-scale 0.92
+
+Vietnamese (vi_VN-vais1000-medium, one speaker):
+
+    .venv/bin/python scripts/generate-voice.py voices/vi_VN-vais1000-medium.onnx \
+        --narration src/guide/narration-vi.json --timing src/guide/narration-timing-vi.json --out public/audio/voice-vi
 """
 
+import argparse
 import json
 import os
 import subprocess
@@ -20,8 +28,6 @@ import wave
 
 import numpy as np
 
-SPEAKER = 5  # LibriTTS speaker: a clear male voice with a low noise floor
-LENGTH_SCALE = 0.92  # slightly faster than the default pace
 PEAK = 0.9
 
 ROOT = os.path.join(os.path.dirname(__file__), "..")
@@ -47,16 +53,27 @@ def trim_and_normalize(samples, sr):
 
 
 def main():
-    model = sys.argv[1]
-    os.makedirs(OUT, exist_ok=True)
-    with open(NARRATION, encoding="utf-8") as f:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("model", help="path to a Piper .onnx voice")
+    parser.add_argument("--speaker", type=int, help="speaker id, for multi-speaker voices (LibriTTS: 5 is a clear male voice)")
+    parser.add_argument("--length-scale", type=float, default=1.0, help="below 1 speaks faster, above 1 slower")
+    parser.add_argument("--narration", default=NARRATION)
+    parser.add_argument("--timing", default=TIMING)
+    parser.add_argument("--out", default=OUT)
+    args = parser.parse_args()
+
+    os.makedirs(args.out, exist_ok=True)
+    with open(args.narration, encoding="utf-8") as f:
         clips = json.load(f)
+    command = [piper_bin(), "-m", args.model, "--length-scale", str(args.length_scale)]
+    if args.speaker is not None:
+        command += ["-s", str(args.speaker)]
 
     timing = {}
     for clip_id, text in clips.items():
         with tempfile.NamedTemporaryFile(suffix=".wav") as tmp:
             subprocess.run(
-                [piper_bin(), "-m", model, "-s", str(SPEAKER), "--length-scale", str(LENGTH_SCALE), "-f", tmp.name],
+                [*command, "-f", tmp.name],
                 input=text.encode("utf-8"),
                 check=True,
                 capture_output=True,
@@ -66,7 +83,7 @@ def main():
                 samples = np.frombuffer(w.readframes(w.getnframes()), dtype="<i2").astype(np.float64) / 32768
 
         clip = trim_and_normalize(samples, sr)
-        with wave.open(os.path.join(OUT, f"{clip_id}.wav"), "wb") as w:
+        with wave.open(os.path.join(args.out, f"{clip_id}.wav"), "wb") as w:
             w.setnchannels(1)
             w.setsampwidth(2)
             w.setframerate(sr)
@@ -74,7 +91,7 @@ def main():
         timing[clip_id] = round(len(clip) / sr, 3)
         print(f"{clip_id}: {timing[clip_id]:.2f}s")
 
-    with open(TIMING, "w", encoding="utf-8") as f:
+    with open(args.timing, "w", encoding="utf-8") as f:
         json.dump(timing, f, indent=2)
         f.write("\n")
     print(f"total voice: {sum(timing.values()):.1f}s")
