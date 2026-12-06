@@ -1,11 +1,11 @@
 ---
-name: voice-en-male
-description: English male narrator voice for Remotion videos (Piper LibriTTS speaker 5, preset en-male-narrator, CC BY 4.0). Use when a video needs an English voice-over, narration or TTS, or when the user asks for the English male voice used in the RepoGuide video.
+name: voice-leo
+description: Leo, the English male narrator voice for Remotion videos (Piper LibriTTS speaker 5, preset en-male-narrator, CC BY 4.0). Use when a video needs an English voice-over, narration or TTS, or when the user asks for "Leo", "giọng Leo", or the English male voice used in the RepoGuide video.
 ---
 
-# English male voice-over (preset `en-male-narrator`)
+# Leo: English male voice-over (preset `en-male-narrator`)
 
-A clear, calm male narrator: Piper TTS, LibriTTS high quality, speaker 5, length scale 0.92.
+Leo is the channel's English voice, a clear, calm male narrator: Piper TTS, LibriTTS high quality, speaker 5, length scale 0.92.
 It runs offline on CPU. Sample: `remotion-demo/public/audio/voice-samples/en-male-narrator.wav`.
 License CC BY 4.0: put `Voice: Piper LibriTTS (CC BY 4.0)` in the video credits.
 
@@ -40,7 +40,7 @@ previous one, plus a short gap) instead of hard-coding frames. Re-run after any 
 
 ## Check
 
-Transcribe the clips back and read what Whisper heard (setup: see `voice-vi-female`, same `.venv-asr`):
+Transcribe the clips back and read what Whisper heard (setup: see `voice-truc-ly`, same `.venv-asr`):
 
 ```bash
 .venv-asr/bin/python scripts/check-voice.py --narration <narration.json> --dir public/audio/<folder>

@@ -1,12 +1,13 @@
 {
   "en-male-narrator": {
+    "name": "Leo",
     "description": "English male narrator used in the RepoGuide video. Clear, calm, low noise floor.",
     "model": "voices/en-us-libritts-high.onnx",
     "speaker": 5,
     "length_scale": 0.92,
     "license": "LibriTTS, CC BY 4.0 (credit: Voice: Piper LibriTTS (CC BY 4.0))",
     "sample": "public/audio/voice-samples/en-male-narrator.wav",
-    "skill": ".claude/skills/voice-en-male"
+    "skill": ".claude/skills/voice-leo"
   },
   "vi-vais1000": {
     "description": "Earlier Vietnamese Piper voice (one speaker, with tones). Replaced by vi-truc-ly; needs the phonetic narration from git history.",
@@ -17,11 +18,12 @@
     "sample": null
   },
   "vi-truc-ly": {
+    "name": "Trúc Ly",
     "description": "Vietnamese voice used in the RepoGuideVi video. Fewest errors of the 25 VieNeu voices in an ASR test; reads English terms naturally.",
     "engine": "vieneu",
     "voice": "Trúc Ly",
     "license": "VieNeu-TTS, Apache 2.0 (credit: Giọng đọc: VieNeu-TTS)",
     "sample": "public/audio/voice-samples/vi-truc-ly.wav",
-    "skill": ".claude/skills/voice-vi-female"
+    "skill": ".claude/skills/voice-truc-ly"
   }
 }

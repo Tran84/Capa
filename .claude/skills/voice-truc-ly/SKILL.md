@@ -1,9 +1,9 @@
 ---
-name: voice-vi-female
-description: Vietnamese female narrator voice for Remotion videos (VieNeu-TTS voice "Trúc Ly", preset vi-truc-ly, Apache 2.0), with Whisper checks and best-of-N retakes. Use when a video needs a Vietnamese voice-over, giọng đọc tiếng Việt, giọng nữ, or the voice used in the Vietnamese RepoGuide and TikTok videos.
+name: voice-truc-ly
+description: Trúc Ly, the Vietnamese female narrator voice for Remotion videos (VieNeu-TTS voice "Trúc Ly", preset vi-truc-ly, Apache 2.0), with Whisper checks and best-of-N retakes. Use when a video needs a Vietnamese voice-over, giọng đọc tiếng Việt, giọng nữ, "Trúc Ly", "giọng Trúc Ly", or the voice used in the Vietnamese RepoGuide and TikTok videos.
 ---
 
-# Vietnamese female voice-over (preset `vi-truc-ly`)
+# Trúc Ly: Vietnamese female voice-over (preset `vi-truc-ly`)
 
 VieNeu-TTS v3 Turbo, voice "Trúc Ly", 48 kHz, runs on CPU. Of the 25 VieNeu voices it had the fewest
 errors when transcribed back with Whisper, and it reads English terms (GitHub, React, GSAP, Three.js)

@@ -29,5 +29,5 @@ Setup on a fresh machine: `npm install`, and install `ffmpeg` from the OS packag
 
 Own skills, in `.claude/skills/`:
 
-- `voice-en-male`: English male voice-over (Piper LibriTTS, preset `en-male-narrator`).
-- `voice-vi-female`: Vietnamese female voice-over (VieNeu-TTS "Trúc Ly", preset `vi-truc-ly`), with Whisper checks and retakes.
+- `voice-leo`: Leo, English male voice-over (Piper LibriTTS, preset `en-male-narrator`).
+- `voice-truc-ly`: Trúc Ly, Vietnamese female voice-over (VieNeu-TTS "Trúc Ly", preset `vi-truc-ly`), with Whisper checks and retakes.

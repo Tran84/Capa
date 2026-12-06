@@ -37,5 +37,5 @@ In a sandbox that blocks `remotion.media`, point Remotion at a local headless Ch
   Usage examples for both languages are at the top of `scripts/generate-voice.py`.
 - Checking voices: `scripts/check-voice.py` transcribes clips back with Whisper (`requirements-asr.txt`) to catch
   mispronounced words, and picks the best of several takes. Step-by-step use is in the agent skills
-  `.claude/skills/voice-en-male` (English male) and `.claude/skills/voice-vi-female` (Vietnamese female).
+  `.claude/skills/voice-leo` (Leo, English male) and `.claude/skills/voice-truc-ly` (Trúc Ly, Vietnamese female).
 - Music and effects: generated from code, not samples, by `scripts/generate-audio.py` (needs numpy and ffmpeg) into `public/audio/`.
