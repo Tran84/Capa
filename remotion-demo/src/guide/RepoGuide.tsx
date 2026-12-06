@@ -1,3 +1,4 @@
+import { Audio } from "@remotion/media";
 import {
   linearTiming,
   springTiming,
@@ -5,42 +6,75 @@ import {
 } from "@remotion/transitions";
 import { fade } from "@remotion/transitions/fade";
 import { slide } from "@remotion/transitions/slide";
-import { Audio } from "@remotion/media";
-import { useVideoConfig } from "remotion";
-import { SFX } from "./sounds";
-import { LayerScene } from "./LayerScene";
+import { interpolate, useVideoConfig } from "remotion";
 import { GuideIntro } from "./IntroScene";
+import { LayerScene } from "./LayerScene";
 import { GuideOutro } from "./OutroScene";
 import { GuidePipeline } from "./PipelineScene";
+import { SFX } from "./sounds";
 import { GuideTerminal } from "./TerminalScene";
 import { COLORS } from "./theme";
+import { clipFrames, planFor, TRANSITION_FRAMES } from "./timing";
 import { GuideWorkflow } from "./WorkflowScene";
-
-// 11 scenes = 2250 frames, minus 10 transitions × 15 frames = 2100 frames (70 s at 30 fps).
 
 const slideIn = slide({ direction: "from-right" });
 const slideTiming = springTiming({
   config: { damping: 200 },
-  durationInFrames: 15,
+  durationInFrames: TRANSITION_FRAMES,
 });
-const fadeTiming = linearTiming({ durationInFrames: 15 });
+const fadeTiming = linearTiming({ durationInFrames: TRANSITION_FRAMES });
+
+const MUSIC_VOLUME = 0.3; // kept low so the voice-over stays clear
 
 export const RepoGuide = () => {
-  const { fps } = useVideoConfig();
+  const { fps, durationInFrames } = useVideoConfig();
+
+  const intro = planFor("intro", fps);
+  const pipeline = planFor("pipeline", fps);
+  const layer1 = planFor("layer1", fps);
+  const layer2 = planFor("layer2", fps);
+  const layer3 = planFor("layer3", fps);
+  const layer4 = planFor("layer4", fps);
+  const layer5 = planFor("layer5", fps);
+  const layer6 = planFor("layer6", fps);
+  const workflow = planFor("workflow", fps);
+  const terminal = planFor("terminal", fps);
+  const outro = planFor("outro", fps);
 
   return (
     <>
-      <Audio name="Music" src={SFX.music} volume={0.8} />
+      <Audio
+        name="Music"
+        src={SFX.music}
+        volume={(f) =>
+          interpolate(
+            f,
+            [0, 1.5 * fps, durationInFrames - 3 * fps, durationInFrames],
+            [0, MUSIC_VOLUME, MUSIC_VOLUME, 0],
+            { extrapolateLeft: "clamp", extrapolateRight: "clamp" },
+          )
+        }
+      />
       <TransitionSeries name="Scenes">
-        <TransitionSeries.Sequence name="Intro" durationInFrames={4 * fps}>
-          <GuideIntro />
+        <TransitionSeries.Sequence
+          name="Intro"
+          durationInFrames={intro.durationInFrames}
+        >
+          <GuideIntro voiceAt={intro.starts.intro} />
         </TransitionSeries.Sequence>
         <TransitionSeries.Transition
           presentation={fade()}
           timing={fadeTiming}
         />
-        <TransitionSeries.Sequence name="Pipeline" durationInFrames={6 * fps}>
-          <GuidePipeline />
+        <TransitionSeries.Sequence
+          name="Pipeline"
+          durationInFrames={pipeline.durationInFrames}
+        >
+          <GuidePipeline
+            voiceAt={pipeline.starts.pipeline}
+            voiceFrames={clipFrames("pipeline", fps)}
+            captionAt={pipeline.starts["pipeline-caption"]}
+          />
         </TransitionSeries.Sequence>
         <TransitionSeries.Transition
           presentation={slideIn}
@@ -48,31 +82,36 @@ export const RepoGuide = () => {
         />
         <TransitionSeries.Sequence
           name="Layer 1: Agent skills"
-          durationInFrames={7 * fps}
+          durationInFrames={layer1.durationInFrames}
         >
           <LayerScene
             layer={1}
             title="Agent skills"
-            summary="Bộ quy tắc giúp Claude biết cách làm video đúng chuẩn"
+            summary="Rules that teach Claude to make videos the right way"
             color={COLORS.skills}
+            introClip="layer1"
+            starts={layer1.starts}
             repos={[
               {
                 number: 1,
+                clip: "repo1",
                 name: "Remotion Skills",
                 repo: "remotion-dev/skills",
-                role: "Hướng dẫn tạo, dựng cảnh, phụ đề và render video Remotion",
+                role: "Create, edit, caption and render Remotion videos",
               },
               {
                 number: 2,
+                clip: "repo2",
                 name: "Motion AI Kit",
                 repo: "motiondivision/ai-kit",
-                role: "Skill cho Motion: hiệu ứng, spring, tra cứu API",
+                role: "Skills for Motion: effects, springs, API lookup",
               },
               {
                 number: 3,
+                clip: "repo3",
                 name: "GSAP Skills",
                 repo: "greensock/gsap-skills",
-                role: "Skill chính thức GSAP: timeline, easing, plugin",
+                role: "Official GSAP skills: timelines, easing, plugins",
               },
             ]}
           />
@@ -83,25 +122,29 @@ export const RepoGuide = () => {
         />
         <TransitionSeries.Sequence
           name="Layer 2: Design"
-          durationInFrames={6 * fps}
+          durationInFrames={layer2.durationInFrames}
         >
           <LayerScene
             layer={2}
             title="Design"
-            summary="Chuẩn bị hình ảnh và đồ họa vector cho video"
+            summary="Prepare images and vector graphics for the video"
             color={COLORS.design}
+            introClip="layer2"
+            starts={layer2.starts}
             repos={[
               {
                 number: 4,
+                clip: "repo4",
                 name: "SVGO",
                 repo: "svg/svgo",
-                role: "Tối ưu file SVG: nhẹ hơn, sạch hơn trước khi animate",
+                role: "Optimize SVG files: smaller and cleaner before animating",
               },
               {
                 number: 5,
+                clip: "repo5",
                 name: "Satori",
                 repo: "vercel/satori",
-                role: "Biến HTML/JSX thành SVG: thumbnail, ảnh bìa, OG image",
+                role: "Turn HTML/JSX into SVG: thumbnails, covers, social images",
               },
             ]}
           />
@@ -112,43 +155,50 @@ export const RepoGuide = () => {
         />
         <TransitionSeries.Sequence
           name="Layer 3: Animation"
-          durationInFrames={8 * fps}
+          durationInFrames={layer3.durationInFrames}
         >
           <LayerScene
             layer={3}
             title="Animation"
-            summary="Thư viện chuyển động cho chữ, hình và nhân vật"
+            summary="Libraries that move text, shapes and characters"
             color={COLORS.animation}
+            introClip="layer3"
+            starts={layer3.starts}
             repos={[
               {
                 number: 6,
+                clip: "repo6",
                 name: "GSAP",
                 repo: "greensock/GSAP",
-                role: "Timeline mạnh mẽ, easing phong phú, điều khiển theo frame",
+                role: "Powerful timelines and rich easing, driven frame by frame",
               },
               {
                 number: 7,
+                clip: "repo7",
                 name: "Anime.js",
                 repo: "juliangarnier/anime",
-                role: "Animation nhẹ cho CSS, SVG và đối tượng JavaScript",
+                role: "Lightweight animation for CSS, SVG and JavaScript objects",
               },
               {
                 number: 8,
+                clip: "repo8",
                 name: "Motion",
                 repo: "motiondivision/motion",
-                role: "Animation cho React: spring, layout, gesture",
+                role: "Animation for React: springs, layout, gestures",
               },
               {
                 number: 9,
+                clip: "repo9",
                 name: "Rive",
                 repo: "rive-app/rive-wasm",
-                role: "Phát file .riv: hoạt hình tương tác có state machine",
+                role: "Play .riv files: interactive animation with state machines",
               },
               {
                 number: 10,
+                clip: "repo10",
                 name: "dotLottie",
                 repo: "LottieFiles/dotlottie-web",
-                role: "Phát hoạt hình Lottie (.lottie, .json) từ After Effects",
+                role: "Play Lottie animations (.lottie, .json) from After Effects",
               },
             ]}
           />
@@ -159,25 +209,29 @@ export const RepoGuide = () => {
         />
         <TransitionSeries.Sequence
           name="Layer 4: Video"
-          durationInFrames={6 * fps}
+          durationInFrames={layer4.durationInFrames}
         >
           <LayerScene
             layer={4}
             title="Video"
-            summary="Công cụ dựng video bằng code"
+            summary="Tools for building video with code"
             color={COLORS.video}
+            introClip="layer4"
+            starts={layer4.starts}
             repos={[
               {
                 number: 11,
+                clip: "repo11",
                 name: "Remotion",
                 repo: "remotion-dev/remotion",
-                role: "Viết video bằng React, xem trước trong Studio, render ra MP4",
+                role: "Write video in React, preview in the Studio, render to MP4",
               },
               {
                 number: 12,
+                clip: "repo12",
                 name: "Motion Canvas",
                 repo: "motion-canvas/motion-canvas",
-                role: "Video bằng TypeScript theo kiểu generator, mạnh cho giải thích kỹ thuật",
+                role: "Video in TypeScript with generators, great for explainers",
               },
             ]}
           />
@@ -188,43 +242,50 @@ export const RepoGuide = () => {
         />
         <TransitionSeries.Sequence
           name="Layer 5: 3D"
-          durationInFrames={8 * fps}
+          durationInFrames={layer5.durationInFrames}
         >
           <LayerScene
             layer={5}
             title="3D"
-            summary="Đưa không gian ba chiều vào video"
+            summary="Bring three-dimensional space into the video"
             color={COLORS.three}
+            introClip="layer5"
+            starts={layer5.starts}
             repos={[
               {
                 number: 13,
+                clip: "repo13",
                 name: "Three.js",
                 repo: "mrdoob/three.js",
-                role: "Engine 3D WebGL: mô hình, ánh sáng, camera",
+                role: "WebGL 3D engine: models, lights, cameras",
               },
               {
                 number: 14,
+                clip: "repo14",
                 name: "React Three Fiber",
                 repo: "pmndrs/react-three-fiber",
-                role: "Viết cảnh Three.js bằng component React",
+                role: "Write Three.js scenes as React components",
               },
               {
                 number: 15,
+                clip: "repo15",
                 name: "Drei",
                 repo: "pmndrs/drei",
-                role: "Component dựng sẵn: chữ 3D, môi trường, điều khiển camera",
+                role: "Ready-made helpers: 3D text, environments, camera controls",
               },
               {
                 number: 16,
+                clip: "repo16",
                 name: "React Three Rapier",
                 repo: "pmndrs/react-three-rapier",
-                role: "Vật lý: rơi, va chạm, trọng lực",
+                role: "Physics: falling, collisions, gravity",
               },
               {
                 number: 17,
+                clip: "repo17",
                 name: "React Postprocessing",
                 repo: "pmndrs/react-postprocessing",
-                role: "Hậu kỳ 3D: bloom, độ sâu trường ảnh, nhiễu hạt",
+                role: "3D post effects: bloom, depth of field, film grain",
               },
             ]}
           />
@@ -235,31 +296,36 @@ export const RepoGuide = () => {
         />
         <TransitionSeries.Sequence
           name="Layer 6: Audio & publishing"
-          durationInFrames={7 * fps}
+          durationInFrames={layer6.durationInFrames}
         >
           <LayerScene
             layer={6}
-            title="Âm thanh & xuất bản"
-            summary="Âm thanh, xử lý media và xuất file cuối cùng"
+            title="Audio & publishing"
+            summary="Sound, media processing and the final file"
             color={COLORS.audio}
+            introClip="layer6"
+            starts={layer6.starts}
             repos={[
               {
                 number: 18,
+                clip: "repo18",
                 name: "Howler.js",
                 repo: "goldfire/howler.js",
-                role: "Phát âm thanh trên web và player tương tác",
+                role: "Play audio on the web and in interactive players",
               },
               {
                 number: 19,
+                clip: "repo19",
                 name: "Mediabunny",
                 repo: "Vanilagy/mediabunny",
-                role: "Đọc, ghi, chuyển mã video và âm thanh bằng JavaScript",
+                role: "Read, write and convert video and audio in JavaScript",
               },
               {
                 number: 20,
+                clip: "repo20",
                 name: "FFmpeg",
                 repo: "FFmpeg/FFmpeg",
-                role: "Cắt, ghép, nén, đổi định dạng: khâu hoàn thiện cuối cùng",
+                role: "Cut, join, compress, convert: the final finishing step",
               },
             ]}
           />
@@ -268,22 +334,31 @@ export const RepoGuide = () => {
           presentation={fade()}
           timing={fadeTiming}
         />
-        <TransitionSeries.Sequence name="Workflow" durationInFrames={9 * fps}>
-          <GuideWorkflow />
+        <TransitionSeries.Sequence
+          name="Workflow"
+          durationInFrames={workflow.durationInFrames}
+        >
+          <GuideWorkflow starts={workflow.starts} />
         </TransitionSeries.Sequence>
         <TransitionSeries.Transition
           presentation={fade()}
           timing={fadeTiming}
         />
-        <TransitionSeries.Sequence name="Terminal" durationInFrames={9 * fps}>
-          <GuideTerminal />
+        <TransitionSeries.Sequence
+          name="Terminal"
+          durationInFrames={terminal.durationInFrames}
+        >
+          <GuideTerminal starts={terminal.starts} />
         </TransitionSeries.Sequence>
         <TransitionSeries.Transition
           presentation={fade()}
           timing={fadeTiming}
         />
-        <TransitionSeries.Sequence name="Outro" durationInFrames={5 * fps}>
-          <GuideOutro />
+        <TransitionSeries.Sequence
+          name="Outro"
+          durationInFrames={outro.durationInFrames}
+        >
+          <GuideOutro voiceAt={outro.starts.outro} />
         </TransitionSeries.Sequence>
       </TransitionSeries>
     </>

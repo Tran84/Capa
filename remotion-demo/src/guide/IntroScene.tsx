@@ -1,3 +1,4 @@
+import { Audio } from "@remotion/media";
 import {
   AbsoluteFill,
   Easing,
@@ -6,9 +7,8 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
-import { Audio } from "@remotion/media";
 import { fontFamily } from "../fonts";
-import { SFX } from "./sounds";
+import { SFX, Voice } from "./sounds";
 import { clamp, COLORS } from "./theme";
 
 const STRIPES = [
@@ -20,7 +20,7 @@ const STRIPES = [
   COLORS.audio,
 ];
 
-export const GuideIntro = () => {
+export const GuideIntro = ({ voiceAt }: { readonly voiceAt: number }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
@@ -33,13 +33,8 @@ export const GuideIntro = () => {
         flexDirection: "column",
       }}
     >
-      <Audio name="Riser" src={SFX.riser} volume={0.8} />
-      <Audio
-        name="Title chime"
-        src={SFX.chime}
-        from={Math.round(0.5 * fps)}
-        volume={0.3}
-      />
+      <Audio name="Riser" src={SFX.riser} volume={0.6} />
+      <Voice id="intro" at={voiceAt} />
       <div style={{ display: "flex", gap: 14, marginBottom: 56 }}>
         {STRIPES.map((color, i) => (
           <div
@@ -68,7 +63,7 @@ export const GuideIntro = () => {
           opacity: interpolate(frame, [0.3 * fps, 0.8 * fps], [0, 1], clamp),
         }}
       >
-        VIDEO HƯỚNG DẪN
+        VIDEO GUIDE
       </Interactive.Div>
       <Interactive.Div
         name="Title"
@@ -89,9 +84,9 @@ export const GuideIntro = () => {
           ),
         }}
       >
-        20 repo GitHub
+        20 GitHub repos
         <br />
-        để Claude tự làm video
+        for Claude to make videos
       </Interactive.Div>
       <Interactive.Div
         name="Subtitle"
@@ -104,7 +99,7 @@ export const GuideIntro = () => {
           opacity: interpolate(frame, [1.4 * fps, 2 * fps], [0, 1], clamp),
         }}
       >
-        Từ A tới Z: kịch bản → chuyển động → 3D → âm thanh → MP4
+        From A to Z: script → motion → 3D → sound → MP4
       </Interactive.Div>
     </AbsoluteFill>
   );

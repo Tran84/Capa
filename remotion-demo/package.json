@@ -31,7 +31,7 @@
     "upgrade": "remotion upgrade",
     "lint": "eslint src && tsc",
     "render": "remotion render ToolkitVideo out/toolkit-video.mp4",
-    "render:guide": "remotion render RepoGuide out/huong-dan-20-repo.mp4"
+    "render:guide": "remotion render RepoGuide out/repo-guide-en.mp4"
   },
   "allowScripts": {
     "esbuild": false

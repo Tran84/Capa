@@ -1,3 +1,4 @@
+import { Audio } from "@remotion/media";
 import {
   AbsoluteFill,
   Easing,
@@ -6,60 +7,45 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
-import { Audio } from "@remotion/media";
 import { fontFamily, monoFamily } from "../fonts";
-import { SceneWhoosh, SFX } from "./sounds";
+import { SceneWhoosh, SFX, Voice } from "./sounds";
 import { clamp, COLORS } from "./theme";
-
-const LINES = [
-  { cmd: "npx create-video@latest --blank my-video", note: "# tạo dự án" },
-  { cmd: "npm run dev", note: "# mở Studio để xem trước" },
-  { cmd: "npx remotion render MyVideo out/video.mp4", note: "# xuất MP4" },
-  {
-    cmd: "ffmpeg -i out/video.mp4 -crf 23 out/final.mp4",
-    note: "# nén bản cuối",
-  },
-];
-
-const CHARS_PER_SECOND = 32;
+import { CHARS_PER_SECOND, TERMINAL_LINES } from "./timing";
 
 const TerminalLine = ({
-  index,
-  cmd,
-  note,
+  start,
+  line,
 }: {
-  readonly index: number;
-  readonly cmd: string;
-  readonly note: string;
+  readonly start: number;
+  readonly line: (typeof TERMINAL_LINES)[number];
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const start = 0.8 * fps + index * 1.6 * fps;
+  const typingFrames = Math.round((line.cmd.length / CHARS_PER_SECOND) * fps);
   const typed = Math.floor(
     interpolate(
       frame,
-      [start, start + (cmd.length / CHARS_PER_SECOND) * fps],
-      [0, cmd.length],
+      [start, start + typingFrames],
+      [0, line.cmd.length],
       clamp,
     ),
   );
-  const typing = frame >= start && typed < cmd.length;
-
-  const typingFrames = Math.round((cmd.length / CHARS_PER_SECOND) * fps);
+  const typing = frame >= start && typed < line.cmd.length;
 
   return (
     <>
       <Audio
-        name={`Typing line ${index + 1}`}
+        name={`Typing ${line.clip}`}
         src={SFX.typing}
-        from={Math.round(start)}
+        from={start}
         durationInFrames={typingFrames}
-        volume={0.8}
+        volume={0.6}
       />
+      <Voice id={line.clip} at={start} />
       {frame < start ? null : (
         <div style={{ fontFamily: monoFamily, fontSize: 40, lineHeight: 1.5 }}>
           <span style={{ color: COLORS.animation }}>$ </span>
-          <span style={{ color: COLORS.text }}>{cmd.slice(0, typed)}</span>
+          <span style={{ color: COLORS.text }}>{line.cmd.slice(0, typed)}</span>
           {typing ? <span style={{ color: COLORS.text }}>▌</span> : null}
           <div
             style={{
@@ -67,16 +53,13 @@ const TerminalLine = ({
               fontSize: 32,
               opacity: interpolate(
                 frame,
-                [
-                  start + (cmd.length / CHARS_PER_SECOND) * fps,
-                  start + (cmd.length / CHARS_PER_SECOND + 0.3) * fps,
-                ],
+                [start + typingFrames, start + typingFrames + 0.3 * fps],
                 [0, 1],
                 clamp,
               ),
             }}
           >
-            {note}
+            {line.note}
           </div>
         </div>
       )}
@@ -84,7 +67,11 @@ const TerminalLine = ({
   );
 };
 
-export const GuideTerminal = () => {
+export const GuideTerminal = ({
+  starts,
+}: {
+  readonly starts: Record<string, number>;
+}) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
@@ -98,6 +85,7 @@ export const GuideTerminal = () => {
       }}
     >
       <SceneWhoosh />
+      <Voice id="terminal" at={starts.terminal} />
       <Interactive.Div
         name="Heading"
         style={{
@@ -109,7 +97,7 @@ export const GuideTerminal = () => {
           opacity: interpolate(frame, [0, 0.5 * fps], [0, 1], clamp),
         }}
       >
-        4 lệnh là đủ
+        Four commands are enough
       </Interactive.Div>
       <div
         style={{
@@ -153,12 +141,11 @@ export const GuideTerminal = () => {
             gap: 14,
           }}
         >
-          {LINES.map((line, i) => (
+          {TERMINAL_LINES.map((line) => (
             <TerminalLine
-              key={line.cmd}
-              index={i}
-              cmd={line.cmd}
-              note={line.note}
+              key={line.clip}
+              start={starts[line.clip]}
+              line={line}
             />
           ))}
         </div>

@@ -60,7 +60,7 @@ def midi_hz(n):
 
 
 # ---------------------------------------------------------------- music bed
-def music(seconds=70.0, bpm=100):
+def music(seconds=200.0, bpm=100):
     beat = 60 / bpm
     bar = 4 * beat
     n = int(seconds * SR)
@@ -135,7 +135,8 @@ def music(seconds=70.0, bpm=100):
 
     mix = np.stack([left, right], axis=1)
     t = t_axis(seconds)
-    fade = np.minimum(t / 1.5, 1) * np.minimum((seconds - t) / 3.0, 1)
+    # Fade in only; the video fades the music out at its own length.
+    fade = np.minimum(t / 1.5, 1)
     mix *= fade[:, None]
     return normalize(mix, 0.8)
 

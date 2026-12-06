@@ -1,0 +1,53 @@
+{
+  "intro": "Twenty GitHub repos that let Claude make a complete video on its own, from A to Z.",
+  "pipeline": "Here is the big picture. The toolkit has six layers, and each one handles a step: skills, design, animation, video, 3D, and audio.",
+  "pipeline-caption": "The agent reads the skills, writes React, and renders an MP4.",
+
+  "layer1": "Layer one: agent skills. These teach Claude how to make videos the right way.",
+  "repo1": "Remotion Skills covers creating, editing, captioning, and rendering Remotion videos.",
+  "repo2": "The Motion AI Kit adds skills for Motion effects, springs, and API lookups.",
+  "repo3": "And GSAP Skills are the official guides to GSAP timelines, easing, and plugins.",
+
+  "layer2": "Layer two: design. Preparing images and vector graphics.",
+  "repo4": "SVGO optimizes SVG files, so they are smaller and cleaner before you animate them.",
+  "repo5": "Satori turns HTML and JSX into SVG, for thumbnails, covers, and social images.",
+
+  "layer3": "Layer three: animation. Libraries that move text, shapes, and characters.",
+  "repo6": "GSAP brings powerful timelines and rich easing.",
+  "repo7": "Anime.js is a lightweight engine for CSS, SVG, and JavaScript objects.",
+  "repo8": "Motion animates React with springs, layout transitions, and gestures.",
+  "repo9": "Rive plays interactive animations driven by state machines.",
+  "repo10": "And dotLottie plays Lottie animations exported from After Effects.",
+
+  "layer4": "Layer four: video. Tools for building video with code.",
+  "repo11": "Remotion lets you write video in React, preview it in the Studio, and render it to MP4.",
+  "repo12": "Motion Canvas builds videos in TypeScript, and shines for technical explainers.",
+
+  "layer5": "Layer five: 3D. Bringing three-dimensional space into your video.",
+  "repo13": "Three.js is the WebGL engine for models, lights, and cameras.",
+  "repo14": "React Three Fiber lets you write Three.js scenes as React components.",
+  "repo15": "Drei adds ready-made helpers like 3D text, environments, and camera controls.",
+  "repo16": "React Three Rapier adds physics: falling, collisions, and gravity.",
+  "repo17": "And React Postprocessing adds bloom, depth of field, and film grain.",
+
+  "layer6": "Layer six: audio and publishing. Sound, media processing, and the final file.",
+  "repo18": "Howler.js plays audio on the web and in interactive players.",
+  "repo19": "Mediabunny reads, writes, and converts video and audio in JavaScript.",
+  "repo20": "And FFmpeg cuts, joins, compresses, and converts. It is the final finishing step.",
+
+  "workflow": "Here is the workflow, from A to Z.",
+  "stepA": "A: load the skills, so Claude knows the rules of making video.",
+  "stepB": "B: create the project with create video.",
+  "stepC": "C: prepare assets with SVGO, Satori, Rive, and Lottie.",
+  "stepD": "D: write each scene in React, animated frame by frame, with Three.js for 3D.",
+  "stepE": "E: preview and adjust everything in Remotion Studio.",
+  "stepZ": "And Z: render, then finish with FFmpeg or Mediabunny.",
+
+  "terminal": "And you only need four commands.",
+  "cmd1": "Create the project.",
+  "cmd2": "Open the Studio to preview.",
+  "cmd3": "Render the MP4.",
+  "cmd4": "And compress the final cut with FFmpeg.",
+
+  "outro": "One prompt. One finished video. Twenty repos, six layers, and one render command."
+}

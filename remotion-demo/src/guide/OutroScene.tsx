@@ -1,3 +1,4 @@
+import { Audio } from "@remotion/media";
 import {
   AbsoluteFill,
   Easing,
@@ -6,12 +7,11 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
-import { Audio } from "@remotion/media";
 import { fontFamily } from "../fonts";
-import { SceneWhoosh, SFX } from "./sounds";
+import { SceneWhoosh, SFX, Voice } from "./sounds";
 import { clamp, COLORS } from "./theme";
 
-export const GuideOutro = () => {
+export const GuideOutro = ({ voiceAt }: { readonly voiceAt: number }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
@@ -29,8 +29,9 @@ export const GuideOutro = () => {
         name="Outro chime"
         src={SFX.chime}
         from={Math.round(0.2 * fps)}
-        volume={0.7}
+        volume={0.6}
       />
+      <Voice id="outro" at={voiceAt} />
       <Interactive.Div
         name="Headline"
         style={{
@@ -48,9 +49,9 @@ export const GuideOutro = () => {
           opacity: interpolate(frame, [0, 0.3 * fps], [0, 1], clamp),
         }}
       >
-        Một prompt.
+        One prompt.
         <br />
-        Một video hoàn chỉnh.
+        One finished video.
       </Interactive.Div>
       <Interactive.Div
         name="Stats"
@@ -63,19 +64,20 @@ export const GuideOutro = () => {
           opacity: interpolate(frame, [0.7 * fps, 1.2 * fps], [0, 1], clamp),
         }}
       >
-        20 repo · 6 lớp · 1 lệnh render
+        20 repos · 6 layers · 1 render command
       </Interactive.Div>
       <Interactive.Div
         name="Credit"
         style={{
           fontFamily,
-          fontSize: 40,
+          fontSize: 36,
           color: "#3a2a20",
           marginTop: 24,
           opacity: interpolate(frame, [1.1 * fps, 1.6 * fps], [0, 1], clamp),
         }}
       >
-        github.com/Tran84 · Render bằng Remotion
+        github.com/Tran84 · Made with Remotion · Voice: Piper LibriTTS (CC BY
+        4.0)
       </Interactive.Div>
     </AbsoluteFill>
   );

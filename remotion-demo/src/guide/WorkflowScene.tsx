@@ -1,3 +1,4 @@
+import { Audio } from "@remotion/media";
 import {
   AbsoluteFill,
   Easing,
@@ -6,60 +7,71 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
-import { Audio } from "@remotion/media";
 import { fontFamily } from "../fonts";
-import { SceneWhoosh, SFX } from "./sounds";
+import { SceneWhoosh, SFX, Voice } from "./sounds";
 import { clamp, COLORS } from "./theme";
+import type { ClipId } from "./timing";
 
-const STEPS = [
+const STEPS: readonly {
+  letter: string;
+  clip: ClipId;
+  title: string;
+  detail: string;
+  color: string;
+}[] = [
   {
     letter: "A",
-    title: "Nạp skill",
-    detail: "Remotion, Motion, GSAP skills dạy Claude quy tắc làm video",
+    clip: "stepA",
+    title: "Load the skills",
+    detail: "Remotion, Motion and GSAP skills teach Claude the rules",
     color: COLORS.skills,
   },
   {
     letter: "B",
-    title: "Tạo dự án",
-    detail: "npx create-video: khung React có sẵn Remotion",
+    clip: "stepB",
+    title: "Create the project",
+    detail: "npx create-video: a React project with Remotion ready",
     color: COLORS.video,
   },
   {
     letter: "C",
-    title: "Chuẩn bị tài sản",
-    detail: "SVGO tối ưu SVG, Satori dựng ảnh, Rive & Lottie cho hoạt hình",
+    clip: "stepC",
+    title: "Prepare assets",
+    detail: "SVGO optimizes SVG, Satori renders images, Rive & Lottie animate",
     color: COLORS.design,
   },
   {
     letter: "D",
-    title: "Viết cảnh bằng React",
-    detail: "GSAP, Anime.js, Motion điều khiển theo frame; Three.js cho 3D",
+    clip: "stepD",
+    title: "Write scenes in React",
+    detail: "GSAP, Anime.js, Motion driven by frame; Three.js for 3D",
     color: COLORS.animation,
   },
   {
     letter: "E",
-    title: "Xem trước & sửa",
-    detail: "Remotion Studio: chỉnh chữ, màu, thời lượng trực tiếp",
+    clip: "stepE",
+    title: "Preview & adjust",
+    detail: "Remotion Studio: edit text, colors and timing live",
     color: COLORS.three,
   },
   {
     letter: "Z",
-    title: "Render & hậu kỳ",
-    detail: "remotion render → FFmpeg, Mediabunny nén và chuyển định dạng",
+    clip: "stepZ",
+    title: "Render & finish",
+    detail: "remotion render → FFmpeg or Mediabunny to compress and convert",
     color: COLORS.audio,
   },
 ];
 
 const StepRow = ({
-  index,
+  start,
   step,
 }: {
-  readonly index: number;
+  readonly start: number;
   readonly step: (typeof STEPS)[number];
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const start = 0.8 * fps + index * 0.9 * fps;
   const active = interpolate(frame, [start, start + 0.3 * fps], [0, 1], clamp);
 
   return (
@@ -67,9 +79,10 @@ const StepRow = ({
       <Audio
         name={`Step ${step.letter}`}
         src={SFX.popHigh}
-        from={Math.round(start)}
-        volume={0.6}
+        from={start}
+        volume={0.45}
       />
+      <Voice id={step.clip} at={start} />
       <div
         style={{
           display: "flex",
@@ -129,7 +142,11 @@ const StepRow = ({
   );
 };
 
-export const GuideWorkflow = () => {
+export const GuideWorkflow = ({
+  starts,
+}: {
+  readonly starts: Record<string, number>;
+}) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
@@ -143,6 +160,7 @@ export const GuideWorkflow = () => {
       }}
     >
       <SceneWhoosh />
+      <Voice id="workflow" at={starts.workflow} />
       <Interactive.Div
         name="Heading"
         style={{
@@ -154,11 +172,11 @@ export const GuideWorkflow = () => {
           opacity: interpolate(frame, [0, 0.5 * fps], [0, 1], clamp),
         }}
       >
-        Quy trình từ A tới Z
+        The workflow, A to Z
       </Interactive.Div>
       <div style={{ display: "flex", flexDirection: "column", gap: 30 }}>
-        {STEPS.map((step, i) => (
-          <StepRow key={step.letter} index={i} step={step} />
+        {STEPS.map((step) => (
+          <StepRow key={step.letter} start={starts[step.clip]} step={step} />
         ))}
       </div>
     </AbsoluteFill>

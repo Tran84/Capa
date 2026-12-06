@@ -1,3 +1,4 @@
+import { Audio } from "@remotion/media";
 import {
   AbsoluteFill,
   Easing,
@@ -5,16 +6,17 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
-import { Audio } from "@remotion/media";
 import { fontFamily, monoFamily } from "../fonts";
-import { SceneWhoosh, SFX } from "./sounds";
+import { SceneWhoosh, SFX, Voice } from "./sounds";
 import { clamp, COLORS } from "./theme";
+import type { ClipId } from "./timing";
 
 export type Repo = {
   readonly number: number;
   readonly name: string;
   readonly repo: string;
   readonly role: string;
+  readonly clip: ClipId;
 };
 
 type Props = {
@@ -22,32 +24,34 @@ type Props = {
   readonly title: string;
   readonly summary: string;
   readonly color: string;
+  readonly introClip: ClipId;
+  readonly starts: Record<string, number>;
   readonly repos: readonly Repo[];
 };
 
 const RepoRow = ({
-  index,
+  start,
   repo,
   color,
   compact,
 }: {
-  readonly index: number;
+  readonly start: number;
   readonly repo: Repo;
   readonly color: string;
   readonly compact: boolean;
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const start = 0.7 * fps + index * 0.35 * fps;
 
   return (
     <>
       <Audio
         name={`Pop ${repo.name}`}
         src={SFX.pop}
-        from={Math.round(start)}
-        volume={0.6}
+        from={start}
+        volume={0.45}
       />
+      <Voice id={repo.clip} at={start} />
       <div
         style={{
           display: "flex",
@@ -125,7 +129,15 @@ const RepoRow = ({
   );
 };
 
-export const LayerScene = ({ layer, title, summary, color, repos }: Props) => {
+export const LayerScene = ({
+  layer,
+  title,
+  summary,
+  color,
+  introClip,
+  starts,
+  repos,
+}: Props) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   // Layers with many repos use tighter rows so the whole list fits in the frame.
@@ -141,6 +153,7 @@ export const LayerScene = ({ layer, title, summary, color, repos }: Props) => {
       }}
     >
       <SceneWhoosh />
+      <Voice id={introClip} at={starts[introClip]} />
       <div
         style={{
           display: "flex",
@@ -166,7 +179,7 @@ export const LayerScene = ({ layer, title, summary, color, repos }: Props) => {
             color,
           }}
         >
-          LỚP {layer} / 6
+          LAYER {layer} / 6
         </div>
       </div>
       <div
@@ -206,10 +219,10 @@ export const LayerScene = ({ layer, title, summary, color, repos }: Props) => {
           gap: compact ? 14 : 20,
         }}
       >
-        {repos.map((repo, i) => (
+        {repos.map((repo) => (
           <RepoRow
             key={repo.repo}
-            index={i}
+            start={starts[repo.clip]}
             repo={repo}
             color={color}
             compact={compact}

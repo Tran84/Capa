@@ -1,3 +1,4 @@
+import { Audio } from "@remotion/media";
 import {
   AbsoluteFill,
   Easing,
@@ -6,27 +7,35 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
-import { Audio } from "@remotion/media";
 import { fontFamily } from "../fonts";
-import { SceneWhoosh, SFX } from "./sounds";
+import { SceneWhoosh, SFX, Voice } from "./sounds";
 import { clamp, COLORS } from "./theme";
 
 const STAGES = [
-  { label: "Skills", note: "Dạy agent", color: COLORS.skills },
-  { label: "Design", note: "SVG & ảnh", color: COLORS.design },
-  { label: "Animation", note: "Chuyển động", color: COLORS.animation },
-  { label: "Video", note: "Dựng cảnh", color: COLORS.video },
-  { label: "3D", note: "Không gian", color: COLORS.three },
-  { label: "Âm thanh", note: "& xuất bản", color: COLORS.audio },
+  { label: "Skills", note: "Teach the agent", color: COLORS.skills },
+  { label: "Design", note: "SVG & images", color: COLORS.design },
+  { label: "Animation", note: "Motion", color: COLORS.animation },
+  { label: "Video", note: "Scenes", color: COLORS.video },
+  { label: "3D", note: "Space", color: COLORS.three },
+  { label: "Audio", note: "& publishing", color: COLORS.audio },
 ];
 
 const NODE = 230;
 const GAP = 60;
 const ROW_WIDTH = STAGES.length * NODE + (STAGES.length - 1) * GAP;
 
-export const GuidePipeline = () => {
+type Props = {
+  readonly voiceAt: number;
+  readonly voiceFrames: number;
+  readonly captionAt: number;
+};
+
+export const GuidePipeline = ({ voiceAt, voiceFrames, captionAt }: Props) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
+  // The narration names the six layers in the second half of its sentence.
+  const nodeStart = (i: number) =>
+    Math.round(voiceAt + voiceFrames * (0.45 + i * 0.09));
 
   return (
     <AbsoluteFill
@@ -38,13 +47,15 @@ export const GuidePipeline = () => {
       }}
     >
       <SceneWhoosh />
+      <Voice id="pipeline" at={voiceAt} />
+      <Voice id="pipeline-caption" at={captionAt} />
       {STAGES.map((stage, i) => (
         <Audio
           key={stage.label}
           name={`Pop ${stage.label}`}
           src={SFX.popHigh}
-          from={Math.round(0.6 * fps + i * 0.45 * fps)}
-          volume={0.6}
+          from={nodeStart(i)}
+          volume={0.45}
         />
       ))}
       <Interactive.Div
@@ -57,7 +68,7 @@ export const GuidePipeline = () => {
           opacity: interpolate(frame, [0, 0.5 * fps], [0, 1], clamp),
         }}
       >
-        Bức tranh tổng thể
+        The big picture
       </Interactive.Div>
       <Interactive.Div
         name="Subheading"
@@ -70,7 +81,7 @@ export const GuidePipeline = () => {
           opacity: interpolate(frame, [0.3 * fps, 0.8 * fps], [0, 1], clamp),
         }}
       >
-        6 lớp, mỗi lớp đảm nhận một khâu của quy trình
+        6 layers, each handling one step of the pipeline
       </Interactive.Div>
       <div style={{ position: "relative", width: ROW_WIDTH, height: NODE }}>
         <div
@@ -83,7 +94,7 @@ export const GuidePipeline = () => {
             backgroundColor: "#2a3756",
             width: interpolate(
               frame,
-              [0.6 * fps, 3.2 * fps],
+              [nodeStart(0), nodeStart(STAGES.length - 1)],
               [0, ROW_WIDTH - NODE],
               { ...clamp, easing: Easing.inOut(Easing.cubic) },
             ),
@@ -92,56 +103,53 @@ export const GuidePipeline = () => {
         <div
           style={{ position: "absolute", inset: 0, display: "flex", gap: GAP }}
         >
-          {STAGES.map((stage, i) => {
-            const start = 0.6 * fps + i * 0.45 * fps;
-            return (
+          {STAGES.map((stage, i) => (
+            <div
+              key={stage.label}
+              style={{
+                width: NODE,
+                height: NODE,
+                borderRadius: NODE / 2,
+                backgroundColor: COLORS.card,
+                border: `8px solid ${stage.color}`,
+                display: "flex",
+                flexDirection: "column",
+                justifyContent: "center",
+                alignItems: "center",
+                scale: interpolate(
+                  frame,
+                  [nodeStart(i), nodeStart(i) + 0.5 * fps],
+                  [0, 1],
+                  {
+                    ...clamp,
+                    easing: Easing.spring({ damping: 14 }),
+                    output: "perceptual-scale",
+                  },
+                ),
+              }}
+            >
               <div
-                key={stage.label}
                 style={{
-                  width: NODE,
-                  height: NODE,
-                  borderRadius: NODE / 2,
-                  backgroundColor: COLORS.card,
-                  border: `8px solid ${stage.color}`,
-                  display: "flex",
-                  flexDirection: "column",
-                  justifyContent: "center",
-                  alignItems: "center",
-                  scale: interpolate(
-                    frame,
-                    [start, start + 0.5 * fps],
-                    [0, 1],
-                    {
-                      ...clamp,
-                      easing: Easing.spring({ damping: 14 }),
-                      output: "perceptual-scale",
-                    },
-                  ),
+                  fontFamily,
+                  fontWeight: 800,
+                  fontSize: 36,
+                  color: COLORS.text,
                 }}
               >
-                <div
-                  style={{
-                    fontFamily,
-                    fontWeight: 800,
-                    fontSize: 36,
-                    color: COLORS.text,
-                  }}
-                >
-                  {stage.label}
-                </div>
-                <div
-                  style={{
-                    fontFamily,
-                    fontSize: 28,
-                    color: COLORS.muted,
-                    marginTop: 6,
-                  }}
-                >
-                  {stage.note}
-                </div>
+                {stage.label}
               </div>
-            );
-          })}
+              <div
+                style={{
+                  fontFamily,
+                  fontSize: 26,
+                  color: COLORS.muted,
+                  marginTop: 6,
+                }}
+              >
+                {stage.note}
+              </div>
+            </div>
+          ))}
         </div>
       </div>
       <Interactive.Div
@@ -152,10 +160,15 @@ export const GuidePipeline = () => {
           fontSize: 50,
           color: COLORS.design,
           marginTop: 100,
-          opacity: interpolate(frame, [3.4 * fps, 4 * fps], [0, 1], clamp),
+          opacity: interpolate(
+            frame,
+            [captionAt, captionAt + 0.5 * fps],
+            [0, 1],
+            clamp,
+          ),
         }}
       >
-        Agent đọc skill → viết React → render ra MP4
+        Agent reads skills → writes React → renders MP4
       </Interactive.Div>
     </AbsoluteFill>
   );

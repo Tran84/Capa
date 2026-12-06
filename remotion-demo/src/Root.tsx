@@ -1,56 +1,90 @@
-import {Composition, Folder} from 'remotion';
-import {IntroScene} from './IntroScene';
-import {LayersScene} from './LayersScene';
-import {OutroScene} from './OutroScene';
-import {ToolkitVideo} from './ToolkitVideo';
-import {RepoGuide} from './guide/RepoGuide';
+import { Composition, Folder } from "remotion";
+import { IntroScene } from "./IntroScene";
+import { LayersScene } from "./LayersScene";
+import { OutroScene } from "./OutroScene";
+import { ToolkitVideo } from "./ToolkitVideo";
+import { RepoGuide } from "./guide/RepoGuide";
+import { guideDuration } from "./guide/timing";
 
 // Total = 90 + 120 + 75 scene frames − 20 − 15 transition overlap = 250 frames.
 export const RemotionRoot: React.FC = () => {
-	return (
-		<>
-			<Composition id="RepoGuide" component={RepoGuide} width={1920} height={1080} fps={30} durationInFrames={2100} />
-			<Composition id="ToolkitVideo" component={ToolkitVideo} width={1920} height={1080} fps={30} durationInFrames={250} />
-			<Folder name="Scenes">
-				<Composition
-					id="Intro"
-					component={IntroScene}
-					width={1920}
-					height={1080}
-					fps={30}
-					durationInFrames={90}
-					defaultProps={{
-						title: 'Motion Toolkit',
-						subtitle: '20 công cụ làm video, animation và 3D',
-						style: {backgroundColor: '#0b1220', flexDirection: 'column', justifyContent: 'center', alignItems: 'center'},
-					}}
-				/>
-				<Composition
-					id="Layers"
-					component={LayersScene}
-					width={1920}
-					height={1080}
-					fps={30}
-					durationInFrames={120}
-					defaultProps={{
-						heading: '6 lớp công cụ',
-						style: {backgroundColor: '#0b1220', flexDirection: 'column', justifyContent: 'center', alignItems: 'center'},
-					}}
-				/>
-				<Composition
-					id="Outro"
-					component={OutroScene}
-					width={1920}
-					height={1080}
-					fps={30}
-					durationInFrames={75}
-					defaultProps={{
-						headline: 'Sẵn sàng dựng video!',
-						caption: 'Render bằng Remotion · Tran84',
-						style: {backgroundColor: '#ffb020', flexDirection: 'column', justifyContent: 'center', alignItems: 'center'},
-					}}
-				/>
-			</Folder>
-		</>
-	);
+  return (
+    <>
+      <Composition
+        id="RepoGuide"
+        component={RepoGuide}
+        width={1920}
+        height={1080}
+        fps={30}
+        durationInFrames={guideDuration(30)}
+        calculateMetadata={({ props }) => ({
+          props,
+          durationInFrames: guideDuration(30),
+        })}
+      />
+      <Composition
+        id="ToolkitVideo"
+        component={ToolkitVideo}
+        width={1920}
+        height={1080}
+        fps={30}
+        durationInFrames={250}
+      />
+      <Folder name="Scenes">
+        <Composition
+          id="Intro"
+          component={IntroScene}
+          width={1920}
+          height={1080}
+          fps={30}
+          durationInFrames={90}
+          defaultProps={{
+            title: "Motion Toolkit",
+            subtitle: "20 công cụ làm video, animation và 3D",
+            style: {
+              backgroundColor: "#0b1220",
+              flexDirection: "column",
+              justifyContent: "center",
+              alignItems: "center",
+            },
+          }}
+        />
+        <Composition
+          id="Layers"
+          component={LayersScene}
+          width={1920}
+          height={1080}
+          fps={30}
+          durationInFrames={120}
+          defaultProps={{
+            heading: "6 lớp công cụ",
+            style: {
+              backgroundColor: "#0b1220",
+              flexDirection: "column",
+              justifyContent: "center",
+              alignItems: "center",
+            },
+          }}
+        />
+        <Composition
+          id="Outro"
+          component={OutroScene}
+          width={1920}
+          height={1080}
+          fps={30}
+          durationInFrames={75}
+          defaultProps={{
+            headline: "Sẵn sàng dựng video!",
+            caption: "Render bằng Remotion · Tran84",
+            style: {
+              backgroundColor: "#ffb020",
+              flexDirection: "column",
+              justifyContent: "center",
+              alignItems: "center",
+            },
+          }}
+        />
+      </Folder>
+    </>
+  );
 };
