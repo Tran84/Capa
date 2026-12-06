@@ -3,11 +3,13 @@ import {IntroScene} from './IntroScene';
 import {LayersScene} from './LayersScene';
 import {OutroScene} from './OutroScene';
 import {ToolkitVideo} from './ToolkitVideo';
+import {RepoGuide} from './guide/RepoGuide';
 
 // Total = 90 + 120 + 75 scene frames − 20 − 15 transition overlap = 250 frames.
 export const RemotionRoot: React.FC = () => {
 	return (
 		<>
+			<Composition id="RepoGuide" component={RepoGuide} width={1920} height={1080} fps={30} durationInFrames={2100} />
 			<Composition id="ToolkitVideo" component={ToolkitVideo} width={1920} height={1080} fps={30} durationInFrames={250} />
 			<Folder name="Scenes">
 				<Composition
