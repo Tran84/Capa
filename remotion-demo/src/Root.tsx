@@ -16,11 +16,17 @@ export const RemotionRoot: React.FC = () => {
         width={1920}
         height={1080}
         fps={30}
-        durationInFrames={guideDuration(30)}
-        calculateMetadata={({ props }) => ({
-          props,
-          durationInFrames: guideDuration(30),
-        })}
+        durationInFrames={guideDuration("en", 30)}
+        defaultProps={{ lang: "en" }}
+      />
+      <Composition
+        id="RepoGuideVi"
+        component={RepoGuide}
+        width={1920}
+        height={1080}
+        fps={30}
+        durationInFrames={guideDuration("vi", 30)}
+        defaultProps={{ lang: "vi" }}
       />
       <Composition
         id="ToolkitVideo"

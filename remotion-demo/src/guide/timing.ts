@@ -1,20 +1,25 @@
-import timing from "./narration-timing.json";
+import type { Lang } from "./content";
+import en from "./narration-timing.json";
+import vi from "./narration-timing-vi.json";
 
 // Scene timing follows the voice-over: each clip starts after the previous one ends,
 // and every visual cue is placed at the start of the clip that talks about it.
-// Re-run scripts/generate-voice.py after editing narration.json to update the lengths.
+// Re-run scripts/generate-voice.py after editing narration*.json to update the lengths.
 
-export type ClipId = keyof typeof timing;
+export type ClipId = keyof typeof en;
+
+const TIMING: Record<Lang, Record<ClipId, number>> = { en, vi };
 
 export const TRANSITION_FRAMES = 15;
 const LEAD_SECONDS = 0.5;
 const GAP_SECONDS = 0.35;
 const TAIL_SECONDS = 0.9;
 
-export const voiceSrcPath = (id: ClipId) => `audio/voice/${id}.wav`;
+export const voiceSrcPath = (lang: Lang, id: ClipId) =>
+  lang === "en" ? `audio/voice/${id}.wav` : `audio/voice-${lang}/${id}.wav`;
 
-export const clipFrames = (id: ClipId, fps: number) =>
-  Math.ceil(timing[id] * fps);
+export const clipFrames = (lang: Lang, id: ClipId, fps: number) =>
+  Math.ceil(TIMING[lang][id] * fps);
 
 type ScenePlan = {
   readonly starts: Record<string, number>;
@@ -26,6 +31,7 @@ type ScenePlan = {
  * `minSeconds` keeps a slot open longer than its clip, e.g. while a command is still typing.
  */
 export const planScene = (
+  lang: Lang,
   clips: readonly ClipId[],
   fps: number,
   options: {
@@ -39,7 +45,7 @@ export const planScene = (
   for (const id of clips) {
     starts[id] = t;
     const slot = Math.max(
-      clipFrames(id, fps),
+      clipFrames(lang, id, fps),
       Math.ceil((options.minSeconds?.[id] ?? 0) * fps),
     );
     t += slot + gap;
@@ -72,25 +78,22 @@ export const TERMINAL_LINES = [
   {
     clip: "cmd1",
     cmd: "npx create-video@latest --blank my-video",
-    note: "# create the project",
   },
-  { clip: "cmd2", cmd: "npm run dev", note: "# open the Studio to preview" },
+  { clip: "cmd2", cmd: "npm run dev" },
   {
     clip: "cmd3",
     cmd: "npx remotion render MyVideo out/video.mp4",
-    note: "# render the MP4",
   },
   {
     clip: "cmd4",
     cmd: "ffmpeg -i out/video.mp4 -crf 23 out/final.mp4",
-    note: "# compress the final cut",
   },
 ] as const;
 
 export const CHARS_PER_SECOND = 32;
 
 const SCENE_OPTIONS: Partial<
-  Record<SceneName, Parameters<typeof planScene>[2]>
+  Record<SceneName, Parameters<typeof planScene>[3]>
 > = {
   intro: { tailSeconds: 1.2 },
   terminal: {
@@ -105,13 +108,13 @@ const SCENE_OPTIONS: Partial<
   outro: { tailSeconds: 2.5 },
 };
 
-export const planFor = (scene: SceneName, fps: number) =>
-  planScene(SCENE_CLIPS[scene], fps, SCENE_OPTIONS[scene]);
+export const planFor = (lang: Lang, scene: SceneName, fps: number) =>
+  planScene(lang, SCENE_CLIPS[scene], fps, SCENE_OPTIONS[scene]);
 
-export const guideDuration = (fps: number) => {
+export const guideDuration = (lang: Lang, fps: number) => {
   const scenes = Object.keys(SCENE_CLIPS) as SceneName[];
   const total = scenes.reduce(
-    (sum, s) => sum + planFor(s, fps).durationInFrames,
+    (sum, s) => sum + planFor(lang, s, fps).durationInFrames,
     0,
   );
   return total - TRANSITION_FRAMES * (scenes.length - 1);

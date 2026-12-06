@@ -2,7 +2,9 @@
 
 Two compositions:
 
-- `RepoGuide`: a ~3 min English tutorial on the 20 repos (6 layers, A-to-Z workflow, commands) with voice-over. `src/guide/`. Render with `npm run render:guide`.
+- `RepoGuide` (English, ~3 min) and `RepoGuideVi` (Vietnamese, ~3 min): a narrated tutorial on the 20 repos (6 layers, A-to-Z workflow, commands).
+  Both use the same scenes in `src/guide/`; on-screen text is in `src/guide/content.ts`.
+  Render with `npm run render:guide` or `npm run render:guide:vi`.
 - `ToolkitVideo`: the short sample below.
 
 A 1920×1080, 30 fps, ~8.3 s sample video: intro → six toolkit layers → outro, with slide and fade transitions.
@@ -18,8 +20,9 @@ In a sandbox that blocks `remotion.media`, point Remotion at a local headless Ch
 
 `RepoGuide` has an English voice-over, a synthesized music bed and sound effects (whoosh on scene changes, pops as cards appear, keyboard clicks while commands type, chimes on the title and outro).
 
-- Voice-over: the text of every clip is in `src/guide/narration.json`. `scripts/generate-voice.py` turns it into `public/audio/voice/*.wav` with Piper TTS
-  and writes the clip lengths to `src/guide/narration-timing.json`. Scene lengths and the moment each card appears follow those lengths
+- Voice-over: the spoken text of every clip is in `src/guide/narration.json` (English) and `src/guide/narration-vi.json` (Vietnamese, with English names spelled
+  phonetically so the Vietnamese voice reads them naturally). `scripts/generate-voice.py` turns each into `public/audio/voice/` or `public/audio/voice-vi/`
+  with Piper TTS and writes the clip lengths to `src/guide/narration-timing*.json`. Scene lengths and the moment each card appears follow those lengths
   (`src/guide/timing.ts`), so after editing the narration, re-run the script and re-render.
 - Voices: `scripts/download-voices.sh` downloads them into `voices/` (not committed):
   - English `en-us-libritts-high` (LibriTTS, CC BY 4.0); the video uses speaker 5 at length scale 0.92.

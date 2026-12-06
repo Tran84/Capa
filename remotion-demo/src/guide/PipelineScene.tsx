@@ -8,6 +8,7 @@ import {
   useVideoConfig,
 } from "remotion";
 import { fontFamily } from "../fonts";
+import { CONTENT, type Lang } from "./content";
 import { SceneWhoosh, SFX, Voice } from "./sounds";
 import { clamp, COLORS } from "./theme";
 
@@ -25,12 +26,20 @@ const GAP = 60;
 const ROW_WIDTH = STAGES.length * NODE + (STAGES.length - 1) * GAP;
 
 type Props = {
+  readonly lang: Lang;
   readonly voiceAt: number;
   readonly voiceFrames: number;
   readonly captionAt: number;
 };
 
-export const GuidePipeline = ({ voiceAt, voiceFrames, captionAt }: Props) => {
+export const GuidePipeline = ({
+  lang,
+  voiceAt,
+  voiceFrames,
+  captionAt,
+}: Props) => {
+  const text = CONTENT[lang].pipeline;
+  const stages = STAGES.map((stage, i) => ({ ...stage, ...text.stages[i] }));
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   // The narration names the six layers in the second half of its sentence.
@@ -47,9 +56,9 @@ export const GuidePipeline = ({ voiceAt, voiceFrames, captionAt }: Props) => {
       }}
     >
       <SceneWhoosh />
-      <Voice id="pipeline" at={voiceAt} />
-      <Voice id="pipeline-caption" at={captionAt} />
-      {STAGES.map((stage, i) => (
+      <Voice lang={lang} id="pipeline" at={voiceAt} />
+      <Voice lang={lang} id="pipeline-caption" at={captionAt} />
+      {stages.map((stage, i) => (
         <Audio
           key={stage.label}
           name={`Pop ${stage.label}`}
@@ -68,7 +77,7 @@ export const GuidePipeline = ({ voiceAt, voiceFrames, captionAt }: Props) => {
           opacity: interpolate(frame, [0, 0.5 * fps], [0, 1], clamp),
         }}
       >
-        The big picture
+        {text.heading}
       </Interactive.Div>
       <Interactive.Div
         name="Subheading"
@@ -81,7 +90,7 @@ export const GuidePipeline = ({ voiceAt, voiceFrames, captionAt }: Props) => {
           opacity: interpolate(frame, [0.3 * fps, 0.8 * fps], [0, 1], clamp),
         }}
       >
-        6 layers, each handling one step of the pipeline
+        {text.subheading}
       </Interactive.Div>
       <div style={{ position: "relative", width: ROW_WIDTH, height: NODE }}>
         <div
@@ -103,7 +112,7 @@ export const GuidePipeline = ({ voiceAt, voiceFrames, captionAt }: Props) => {
         <div
           style={{ position: "absolute", inset: 0, display: "flex", gap: GAP }}
         >
-          {STAGES.map((stage, i) => (
+          {stages.map((stage, i) => (
             <div
               key={stage.label}
               style={{
@@ -168,7 +177,7 @@ export const GuidePipeline = ({ voiceAt, voiceFrames, captionAt }: Props) => {
           ),
         }}
       >
-        Agent reads skills → writes React → renders MP4
+        {text.caption}
       </Interactive.Div>
     </AbsoluteFill>
   );

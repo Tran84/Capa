@@ -8,10 +8,18 @@ import {
   useVideoConfig,
 } from "remotion";
 import { fontFamily } from "../fonts";
+import { CONTENT, type Lang } from "./content";
 import { SceneWhoosh, SFX, Voice } from "./sounds";
 import { clamp, COLORS } from "./theme";
 
-export const GuideOutro = ({ voiceAt }: { readonly voiceAt: number }) => {
+export const GuideOutro = ({
+  lang,
+  voiceAt,
+}: {
+  readonly lang: Lang;
+  readonly voiceAt: number;
+}) => {
+  const text = CONTENT[lang].outro;
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
@@ -31,7 +39,7 @@ export const GuideOutro = ({ voiceAt }: { readonly voiceAt: number }) => {
         from={Math.round(0.2 * fps)}
         volume={0.6}
       />
-      <Voice id="outro" at={voiceAt} />
+      <Voice lang={lang} id="outro" at={voiceAt} />
       <Interactive.Div
         name="Headline"
         style={{
@@ -49,9 +57,9 @@ export const GuideOutro = ({ voiceAt }: { readonly voiceAt: number }) => {
           opacity: interpolate(frame, [0, 0.3 * fps], [0, 1], clamp),
         }}
       >
-        One prompt.
+        {text.line1}
         <br />
-        One finished video.
+        {text.line2}
       </Interactive.Div>
       <Interactive.Div
         name="Stats"
@@ -64,7 +72,7 @@ export const GuideOutro = ({ voiceAt }: { readonly voiceAt: number }) => {
           opacity: interpolate(frame, [0.7 * fps, 1.2 * fps], [0, 1], clamp),
         }}
       >
-        20 repos · 6 layers · 1 render command
+        {text.stats}
       </Interactive.Div>
       <Interactive.Div
         name="Credit"
@@ -76,8 +84,7 @@ export const GuideOutro = ({ voiceAt }: { readonly voiceAt: number }) => {
           opacity: interpolate(frame, [1.1 * fps, 1.6 * fps], [0, 1], clamp),
         }}
       >
-        github.com/Tran84 · Made with Remotion · Voice: Piper LibriTTS (CC BY
-        4.0)
+        {text.credit}
       </Interactive.Div>
     </AbsoluteFill>
   );

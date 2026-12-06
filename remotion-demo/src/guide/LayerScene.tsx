@@ -7,6 +7,7 @@ import {
   useVideoConfig,
 } from "remotion";
 import { fontFamily, monoFamily } from "../fonts";
+import type { Lang } from "./content";
 import { SceneWhoosh, SFX, Voice } from "./sounds";
 import { clamp, COLORS } from "./theme";
 import type { ClipId } from "./timing";
@@ -20,6 +21,8 @@ export type Repo = {
 };
 
 type Props = {
+  readonly lang: Lang;
+  readonly layerLabel: string;
   readonly layer: number;
   readonly title: string;
   readonly summary: string;
@@ -30,11 +33,13 @@ type Props = {
 };
 
 const RepoRow = ({
+  lang,
   start,
   repo,
   color,
   compact,
 }: {
+  readonly lang: Lang;
   readonly start: number;
   readonly repo: Repo;
   readonly color: string;
@@ -51,7 +56,7 @@ const RepoRow = ({
         from={start}
         volume={0.45}
       />
-      <Voice id={repo.clip} at={start} />
+      <Voice lang={lang} id={repo.clip} at={start} />
       <div
         style={{
           display: "flex",
@@ -130,6 +135,8 @@ const RepoRow = ({
 };
 
 export const LayerScene = ({
+  lang,
+  layerLabel,
   layer,
   title,
   summary,
@@ -153,7 +160,7 @@ export const LayerScene = ({
       }}
     >
       <SceneWhoosh />
-      <Voice id={introClip} at={starts[introClip]} />
+      <Voice lang={lang} id={introClip} at={starts[introClip]} />
       <div
         style={{
           display: "flex",
@@ -179,7 +186,7 @@ export const LayerScene = ({
             color,
           }}
         >
-          LAYER {layer} / 6
+          {layerLabel} {layer} / 6
         </div>
       </div>
       <div
@@ -222,6 +229,7 @@ export const LayerScene = ({
         {repos.map((repo) => (
           <RepoRow
             key={repo.repo}
+            lang={lang}
             start={starts[repo.clip]}
             repo={repo}
             color={color}

@@ -8,16 +8,21 @@ import {
   useVideoConfig,
 } from "remotion";
 import { fontFamily, monoFamily } from "../fonts";
+import { CONTENT, type Lang } from "./content";
 import { SceneWhoosh, SFX, Voice } from "./sounds";
 import { clamp, COLORS } from "./theme";
 import { CHARS_PER_SECOND, TERMINAL_LINES } from "./timing";
 
 const TerminalLine = ({
+  lang,
   start,
   line,
+  note,
 }: {
+  readonly lang: Lang;
   readonly start: number;
   readonly line: (typeof TERMINAL_LINES)[number];
+  readonly note: string;
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -41,7 +46,7 @@ const TerminalLine = ({
         durationInFrames={typingFrames}
         volume={0.6}
       />
-      <Voice id={line.clip} at={start} />
+      <Voice lang={lang} id={line.clip} at={start} />
       {frame < start ? null : (
         <div style={{ fontFamily: monoFamily, fontSize: 40, lineHeight: 1.5 }}>
           <span style={{ color: COLORS.animation }}>$ </span>
@@ -59,7 +64,7 @@ const TerminalLine = ({
               ),
             }}
           >
-            {line.note}
+            {note}
           </div>
         </div>
       )}
@@ -68,10 +73,13 @@ const TerminalLine = ({
 };
 
 export const GuideTerminal = ({
+  lang,
   starts,
 }: {
+  readonly lang: Lang;
   readonly starts: Record<string, number>;
 }) => {
+  const text = CONTENT[lang].terminal;
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
@@ -85,7 +93,7 @@ export const GuideTerminal = ({
       }}
     >
       <SceneWhoosh />
-      <Voice id="terminal" at={starts.terminal} />
+      <Voice lang={lang} id="terminal" at={starts.terminal} />
       <Interactive.Div
         name="Heading"
         style={{
@@ -97,7 +105,7 @@ export const GuideTerminal = ({
           opacity: interpolate(frame, [0, 0.5 * fps], [0, 1], clamp),
         }}
       >
-        Four commands are enough
+        {text.heading}
       </Interactive.Div>
       <div
         style={{
@@ -141,11 +149,13 @@ export const GuideTerminal = ({
             gap: 14,
           }}
         >
-          {TERMINAL_LINES.map((line) => (
+          {TERMINAL_LINES.map((line, i) => (
             <TerminalLine
               key={line.clip}
+              lang={lang}
               start={starts[line.clip]}
               line={line}
+              note={text.notes[i]}
             />
           ))}
         </div>

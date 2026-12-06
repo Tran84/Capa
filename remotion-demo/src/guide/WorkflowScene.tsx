@@ -8,67 +8,30 @@ import {
   useVideoConfig,
 } from "remotion";
 import { fontFamily } from "../fonts";
+import { CONTENT, type Lang } from "./content";
 import { SceneWhoosh, SFX, Voice } from "./sounds";
 import { clamp, COLORS } from "./theme";
 import type { ClipId } from "./timing";
 
-const STEPS: readonly {
-  letter: string;
-  clip: ClipId;
-  title: string;
-  detail: string;
-  color: string;
-}[] = [
-  {
-    letter: "A",
-    clip: "stepA",
-    title: "Load the skills",
-    detail: "Remotion, Motion and GSAP skills teach Claude the rules",
-    color: COLORS.skills,
-  },
-  {
-    letter: "B",
-    clip: "stepB",
-    title: "Create the project",
-    detail: "npx create-video: a React project with Remotion ready",
-    color: COLORS.video,
-  },
-  {
-    letter: "C",
-    clip: "stepC",
-    title: "Prepare assets",
-    detail: "SVGO optimizes SVG, Satori renders images, Rive & Lottie animate",
-    color: COLORS.design,
-  },
-  {
-    letter: "D",
-    clip: "stepD",
-    title: "Write scenes in React",
-    detail: "GSAP, Anime.js, Motion driven by frame; Three.js for 3D",
-    color: COLORS.animation,
-  },
-  {
-    letter: "E",
-    clip: "stepE",
-    title: "Preview & adjust",
-    detail: "Remotion Studio: edit text, colors and timing live",
-    color: COLORS.three,
-  },
-  {
-    letter: "Z",
-    clip: "stepZ",
-    title: "Render & finish",
-    detail: "remotion render → FFmpeg or Mediabunny to compress and convert",
-    color: COLORS.audio,
-  },
+const STEPS: readonly { letter: string; clip: ClipId; color: string }[] = [
+  { letter: "A", clip: "stepA", color: COLORS.skills },
+  { letter: "B", clip: "stepB", color: COLORS.video },
+  { letter: "C", clip: "stepC", color: COLORS.design },
+  { letter: "D", clip: "stepD", color: COLORS.animation },
+  { letter: "E", clip: "stepE", color: COLORS.three },
+  { letter: "Z", clip: "stepZ", color: COLORS.audio },
 ];
 
+type Step = (typeof STEPS)[number] & { title: string; detail: string };
+
 const StepRow = ({
+  lang,
   start,
   step,
 }: {
+  readonly lang: Lang;
   readonly start: number;
-  readonly step: (typeof STEPS)[number];
+  readonly step: Step;
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -82,7 +45,7 @@ const StepRow = ({
         from={start}
         volume={0.45}
       />
-      <Voice id={step.clip} at={start} />
+      <Voice lang={lang} id={step.clip} at={start} />
       <div
         style={{
           display: "flex",
@@ -143,10 +106,13 @@ const StepRow = ({
 };
 
 export const GuideWorkflow = ({
+  lang,
   starts,
 }: {
+  readonly lang: Lang;
   readonly starts: Record<string, number>;
 }) => {
+  const text = CONTENT[lang].workflow;
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
@@ -160,7 +126,7 @@ export const GuideWorkflow = ({
       }}
     >
       <SceneWhoosh />
-      <Voice id="workflow" at={starts.workflow} />
+      <Voice lang={lang} id="workflow" at={starts.workflow} />
       <Interactive.Div
         name="Heading"
         style={{
@@ -172,11 +138,16 @@ export const GuideWorkflow = ({
           opacity: interpolate(frame, [0, 0.5 * fps], [0, 1], clamp),
         }}
       >
-        The workflow, A to Z
+        {text.heading}
       </Interactive.Div>
       <div style={{ display: "flex", flexDirection: "column", gap: 30 }}>
-        {STEPS.map((step) => (
-          <StepRow key={step.letter} start={starts[step.clip]} step={step} />
+        {STEPS.map((step, i) => (
+          <StepRow
+            key={step.letter}
+            lang={lang}
+            start={starts[step.clip]}
+            step={{ ...step, ...text.steps[i] }}
+          />
         ))}
       </div>
     </AbsoluteFill>

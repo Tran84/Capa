@@ -1,0 +1,53 @@
+{
+  "intro": "Hai mươi kho mã nguồn trên Gít hấp giúp Clốt tự làm một video hoàn chỉnh, từ A tới Z.",
+  "pipeline": "Đây là bức tranh tổng thể. Bộ công cụ gồm sáu lớp, mỗi lớp đảm nhận một khâu: kỹ năng, thiết kế, chuyển động, dựng video, ba đê, và âm thanh.",
+  "pipeline-caption": "Trợ lý ây ai đọc kỹ năng, viết mã Ri ác, rồi xuất ra video em pi bốn.",
+
+  "layer1": "Lớp một: kỹ năng cho trợ lý ây ai. Đây là bộ quy tắc giúp Clốt làm video đúng chuẩn.",
+  "repo1": "Bộ kỹ năng Ri mô sần hướng dẫn tạo, dựng cảnh, làm phụ đề và xuất video.",
+  "repo2": "Mô sần ây ai kít bổ sung kỹ năng cho thư viện Mô sần: hiệu ứng, lò xo, và tra cứu ây pi ai.",
+  "repo3": "Còn bộ kỹ năng Gi sáp là hướng dẫn chính thức về dòng thời gian, gia tốc và các tiện ích mở rộng.",
+
+  "layer2": "Lớp hai: thiết kế. Chuẩn bị hình ảnh và đồ họa véc tơ cho video.",
+  "repo4": "Ét vê gê ô tối ưu tệp ét vê gê, giúp tệp nhẹ và sạch hơn trước khi tạo chuyển động.",
+  "repo5": "Sa tô ri biến mã hát tê em eo thành hình ét vê gê, dùng cho ảnh thu nhỏ, ảnh bìa và ảnh chia sẻ.",
+
+  "layer3": "Lớp ba: chuyển động. Các thư viện làm chữ, hình khối và nhân vật chuyển động.",
+  "repo6": "Gi sáp mang đến dòng thời gian mạnh mẽ và nhiều kiểu gia tốc phong phú.",
+  "repo7": "A ni mê gi ét là thư viện chuyển động gọn nhẹ cho xê ét ét, ét vê gê và đối tượng Gia va xcríp.",
+  "repo8": "Mô sần tạo chuyển động cho Ri ác với hiệu ứng lò xo, bố cục và cử chỉ.",
+  "repo9": "Rai vơ phát hoạt hình tương tác, được điều khiển bằng máy trạng thái.",
+  "repo10": "Và Đót Lót ti phát hoạt hình Lót ti xuất từ Áp tơ I phéc.",
+
+  "layer4": "Lớp bốn: video. Công cụ dựng video bằng mã.",
+  "repo11": "Ri mô sần cho phép viết video bằng Ri ác, xem trước trong Xtiu đi ô, rồi xuất ra em pi bốn.",
+  "repo12": "Mô sần Ken vớt dựng video bằng Tai xcríp, rất mạnh cho các video giải thích kỹ thuật.",
+
+  "layer5": "Lớp năm: ba đê. Đưa không gian ba chiều vào video.",
+  "repo13": "Thri gi ét là bộ máy ba đê trên nền Uép gi eo, gồm mô hình, ánh sáng và máy quay.",
+  "repo14": "Ri ác Thri Phai bơ cho phép viết cảnh Thri gi ét bằng các thành phần Ri ác.",
+  "repo15": "Đrai bổ sung các thành phần dựng sẵn như chữ ba đê, môi trường và điều khiển máy quay.",
+  "repo16": "Ri ác Thri Ra pi ơ thêm vật lý: rơi, va chạm và trọng lực.",
+  "repo17": "Và Ri ác Pốt prô xét xinh thêm hiệu ứng hậu kỳ như phát sáng, độ sâu trường ảnh và nhiễu hạt.",
+
+  "layer6": "Lớp sáu: âm thanh và xuất bản. Âm thanh, xử lý đa phương tiện và tệp cuối cùng.",
+  "repo18": "Hao lơ gi ét phát âm thanh trên uép và trong trình phát tương tác.",
+  "repo19": "Mi đi a Ban ni đọc, ghi và chuyển mã video, âm thanh bằng Gia va xcríp.",
+  "repo20": "Và ép ép em péc cắt, ghép, nén và đổi định dạng. Đây là khâu hoàn thiện cuối cùng.",
+
+  "workflow": "Đây là quy trình, từ A tới Z.",
+  "stepA": "A: nạp kỹ năng, để Clốt nắm quy tắc làm video.",
+  "stepB": "Bê: tạo dự án bằng lệnh cri ết video.",
+  "stepC": "Xê: chuẩn bị tài nguyên với Ét vê gê ô, Sa tô ri, Rai vơ và Lót ti.",
+  "stepD": "Đê: viết từng cảnh bằng Ri ác, chuyển động theo từng khung hình, dùng Thri gi ét cho ba đê.",
+  "stepE": "E: xem trước và chỉnh sửa mọi thứ trong Ri mô sần Xtiu đi ô.",
+  "stepZ": "Và dét: xuất video, rồi hoàn thiện bằng ép ép em péc hoặc Mi đi a Ban ni.",
+
+  "terminal": "Và bạn chỉ cần bốn lệnh.",
+  "cmd1": "Tạo dự án.",
+  "cmd2": "Mở Xtiu đi ô để xem trước.",
+  "cmd3": "Xuất video em pi bốn.",
+  "cmd4": "Và nén bản cuối bằng ép ép em péc.",
+
+  "outro": "Một yêu cầu. Một video hoàn chỉnh. Hai mươi kho mã nguồn, sáu lớp, và một lệnh xuất video."
+}

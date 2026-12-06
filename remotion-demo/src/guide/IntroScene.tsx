@@ -8,6 +8,8 @@ import {
   useVideoConfig,
 } from "remotion";
 import { fontFamily } from "../fonts";
+import type { Lang } from "./content";
+import { CONTENT } from "./content";
 import { SFX, Voice } from "./sounds";
 import { clamp, COLORS } from "./theme";
 
@@ -20,7 +22,14 @@ const STRIPES = [
   COLORS.audio,
 ];
 
-export const GuideIntro = ({ voiceAt }: { readonly voiceAt: number }) => {
+export const GuideIntro = ({
+  lang,
+  voiceAt,
+}: {
+  readonly lang: Lang;
+  readonly voiceAt: number;
+}) => {
+  const text = CONTENT[lang].intro;
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
@@ -34,7 +43,7 @@ export const GuideIntro = ({ voiceAt }: { readonly voiceAt: number }) => {
       }}
     >
       <Audio name="Riser" src={SFX.riser} volume={0.6} />
-      <Voice id="intro" at={voiceAt} />
+      <Voice lang={lang} id="intro" at={voiceAt} />
       <div style={{ display: "flex", gap: 14, marginBottom: 56 }}>
         {STRIPES.map((color, i) => (
           <div
@@ -63,7 +72,7 @@ export const GuideIntro = ({ voiceAt }: { readonly voiceAt: number }) => {
           opacity: interpolate(frame, [0.3 * fps, 0.8 * fps], [0, 1], clamp),
         }}
       >
-        VIDEO GUIDE
+        {text.kicker}
       </Interactive.Div>
       <Interactive.Div
         name="Title"
@@ -84,9 +93,9 @@ export const GuideIntro = ({ voiceAt }: { readonly voiceAt: number }) => {
           ),
         }}
       >
-        20 GitHub repos
+        {text.titleTop}
         <br />
-        for Claude to make videos
+        {text.titleBottom}
       </Interactive.Div>
       <Interactive.Div
         name="Subtitle"
@@ -99,7 +108,7 @@ export const GuideIntro = ({ voiceAt }: { readonly voiceAt: number }) => {
           opacity: interpolate(frame, [1.4 * fps, 2 * fps], [0, 1], clamp),
         }}
       >
-        From A to Z: script → motion → 3D → sound → MP4
+        {text.subtitle}
       </Interactive.Div>
     </AbsoluteFill>
   );
