@@ -31,3 +31,4 @@ Own skills, in `.claude/skills/`:
 
 - `voice-leo`: Leo, English male voice-over (Piper LibriTTS, preset `en-male-narrator`).
 - `voice-truc-ly`: Trúc Ly, Vietnamese female voice-over (VieNeu-TTS "Trúc Ly", preset `vi-truc-ly`), with Whisper checks and retakes.
+- `dwg-to-dxf`: batch DWG → DXF conversion (ODA File Converter or LibreDWG), folder tree kept, CSV report.
