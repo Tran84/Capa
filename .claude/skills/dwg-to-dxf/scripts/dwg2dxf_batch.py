@@ -40,6 +40,9 @@ VERSIONS = {
     "2018": ("ACAD2018", "r2018"),
 }
 
+# DXF version written when --version is not given (AutoCAD 2007, AC1021, UTF-8 text)
+DEFAULT_VERSION = "2007"
+
 
 def norm_version(v: str | None) -> str | None:
     if not v:
@@ -102,7 +105,7 @@ def _run(cmd: list[str], timeout: int) -> subprocess.CompletedProcess:
 
 def convert_oda(exe: str, src: Path, dst: Path, version: str | None, audit: bool, timeout: int) -> str:
     """ODA works on folders, so give it a private folder holding just this file."""
-    oda_ver = VERSIONS[version or "2018"][0]
+    oda_ver = VERSIONS[version or DEFAULT_VERSION][0]
     with tempfile.TemporaryDirectory(prefix="dwg2dxf_") as tmp:
         tin, tout = Path(tmp, "in"), Path(tmp, "out")
         tin.mkdir()
@@ -178,8 +181,8 @@ def main() -> int:
     ap.add_argument("inputs", nargs="+", help=".dwg files and/or folders")
     ap.add_argument("-o", "--output", help="output folder (default: next to each DWG)")
     ap.add_argument("-r", "--recursive", action="store_true", help="include subfolders")
-    ap.add_argument("--version", help="DXF version: R12 R14 2000 2004 2007 2010 2013 2018 "
-                    "(default: 2018 with ODA, same as the DWG with LibreDWG)")
+    ap.add_argument("--version", default=DEFAULT_VERSION,
+                    help="DXF version: R12 R14 2000 2004 2007 2010 2013 2018 (default: 2007)")
     ap.add_argument("--engine", choices=["auto", "oda", "libredwg"], default="auto")
     ap.add_argument("--converter", help="path to ODAFileConverter or dwg2dxf, if not found automatically")
     ap.add_argument("--overwrite", action="store_true", help="replace DXF files that already exist")

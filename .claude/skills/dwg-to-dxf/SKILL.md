@@ -27,7 +27,7 @@ Check first with `--dry-run`: it lists every file and the engine found, and conv
 ```bash
 S=.claude/skills/dwg-to-dxf/scripts/dwg2dxf_batch.py
 
-python3 $S "D:/Projects/Drawings" -r                        # DXF next to each DWG, subfolders included
+python3 $S "D:/Projects/Drawings" -r                        # DXF 2007 next to each DWG, subfolders included
 python3 $S ./drawings -r -o ./dxf                           # into ./dxf, same folder tree
 python3 $S ./drawings -r -o ./dxf --version 2013 -j 4       # DXF 2013, 4 files at a time
 python3 $S a.dwg b.dwg --engine libredwg                    # single files, force LibreDWG
@@ -41,7 +41,7 @@ On Windows use `py` instead of `python3`.
 | `inputs` | `.dwg` files and/or folders (extension matched case-insensitively) |
 | `-r` | include subfolders |
 | `-o DIR` | output folder; the input folder tree is recreated inside it. Default: next to each DWG |
-| `--version` | `R12 R14 2000 2004 2007 2010 2013 2018` (also accepts `ACAD2013`, `R2013`). Default: 2018 with ODA, the DWG's own version with LibreDWG. Pick an older one (often `2000` or `R12`) for old CNC/laser software |
+| `--version` | `R12 R14 2000 2004 2007 2010 2013 2018` (also accepts `ACAD2013`, `R2013`). Default: **2007** (AC1021, opens in AutoCAD 2007+, UTF-8 text so Vietnamese is safe), with either engine. Pick an older one (often `2000` or `R12`) for old CNC/laser software |
 | `--overwrite` | replace existing DXF files (otherwise they are skipped, so a run can be resumed) |
 | `--audit` | ODA only: audit and repair while converting |
 | `--verify` | open every result with `ezdxf` and report the entity count (`pip install ezdxf`) |
