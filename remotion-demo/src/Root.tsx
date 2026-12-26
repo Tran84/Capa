@@ -8,6 +8,7 @@ import { ToolkitVideo } from "./ToolkitVideo";
 import { RepoGuide } from "./guide/RepoGuide";
 import { guideDuration } from "./guide/timing";
 import { SkillsTikTok, skillsTikTokDuration } from "./tiktok/SkillsTikTok";
+import { TutorVideo, tutorVideoDuration } from "./tutor/TutorVideo";
 
 // Total = 90 + 120 + 75 scene frames − 20 − 15 transition overlap = 250 frames.
 export const RemotionRoot: React.FC = () => {
@@ -38,6 +39,14 @@ export const RemotionRoot: React.FC = () => {
         height={1920}
         fps={30}
         durationInFrames={skillsTikTokDuration(30)}
+      />
+      <Composition
+        id="TutorVideo"
+        component={TutorVideo}
+        width={1080}
+        height={1920}
+        fps={30}
+        durationInFrames={tutorVideoDuration(30)}
       />
       <Composition
         id="ToolkitVideo"
