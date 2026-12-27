@@ -63,8 +63,10 @@ done
 ```
 
 If a clip still fails after three takes, reword it (a different word order usually fixes it).
+Whisper also corrects wrong sounds to likely words. To see what was really said, run the same check with
+`--ctc` (`.venv-asr/bin/pip install -r requirements-asr-ctc.txt`; model licensed CC BY-NC 4.0).
 Whisper can invent a whole unrelated sentence for a very short clip (under about 1 s);
-check such a clip again before retaking it. Known weak spots: "Plugins" can sound like "Blơ-gin"; "FFmpeg" is read the Vietnamese way.
+check such a clip again before retaking it. Known weak spots: "mic"/"micro" (write "nút thu âm"); "Claude" varies (write "Cờ Lốt" in the spoken text); "Plugins" can sound like "Blơ-gin"; "FFmpeg" is read the Vietnamese way.
 
 ## Use in Remotion
 

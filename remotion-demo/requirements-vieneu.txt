@@ -1,2 +1,4 @@
 vieneu==3.8.6
+# tokenizers 1.0.0 breaks vieneu.
+tokenizers==0.22.2
 numpy

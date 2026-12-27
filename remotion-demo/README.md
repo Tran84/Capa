@@ -1,11 +1,15 @@
 # remotion-demo
 
-Two compositions:
+Main compositions:
 
 - `RepoGuide` (English, ~3 min) and `RepoGuideVi` (Vietnamese, ~3 min): a narrated tutorial on the 20 repos (6 layers, A-to-Z workflow, commands).
   Both use the same scenes in `src/guide/`; on-screen text is in `src/guide/content.ts`.
   Render with `npm run render:guide` or `npm run render:guide:vi`.
+- `ClaudeReel-r1`…`r4` (`-vi`, `-en`), `Story1`, `Post1`: short vertical Reels and stills for the Capo AI page, in `src/claude-reels/`.
+- `TutorVideo` (`npm run render:tutor`) and `EnglishTutorVideo` (`npm run render:english-tutor`): vertical tutor videos.
 - `ToolkitVideo`: the short sample below.
+
+The daily content workflow for the Capo AI page is in `.claude/skills/noi-dung-capo-ai`.
 
 A 1920×1080, 30 fps, ~8.3 s sample video: intro → six toolkit layers → outro, with slide and fade transitions.
 

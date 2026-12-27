@@ -10,6 +10,9 @@ import { guideDuration } from "./guide/timing";
 import { SkillsTikTok, skillsTikTokDuration } from "./tiktok/SkillsTikTok";
 import { EnglishTutorVideo, englishTutorVideoDuration } from "./english-tutor/EnglishTutorVideo";
 import { TutorVideo, tutorVideoDuration } from "./tutor/TutorVideo";
+import { ClaudeReel } from "./claude-reels/ClaudeReel";
+import { Post1, Story1 } from "./claude-reels/Stills";
+import { planReel, REELS, type ReelId } from "./claude-reels/reels";
 
 // Total = 90 + 120 + 75 scene frames − 20 − 15 transition overlap = 250 frames.
 export const RemotionRoot: React.FC = () => {
@@ -41,6 +44,28 @@ export const RemotionRoot: React.FC = () => {
         fps={30}
         durationInFrames={skillsTikTokDuration(30)}
       />
+      <Folder name="ClaudeReels">
+        {(["r1", "r2", "r3", "r4"] as ReelId[]).flatMap((reel) =>
+          (["en", "vi"] as const).map((lang) => (
+            <Composition
+              key={`${reel}-${lang}`}
+              id={`ClaudeReel-${reel}-${lang}`}
+              component={ClaudeReel}
+              width={1080}
+              height={1920}
+              fps={30}
+              durationInFrames={planReel(REELS[reel], lang, 30).durationInFrames}
+              defaultProps={{ reel, lang }}
+            />
+          )),
+        )}
+        {(["en", "vi"] as const).map((lang) => (
+          <Still key={`story1-${lang}`} id={`Story1-${lang}`} component={Story1} width={1080} height={1920} defaultProps={{ lang }} />
+        ))}
+        {(["en", "vi"] as const).map((lang) => (
+          <Still key={`post1-${lang}`} id={`Post1-${lang}`} component={Post1} width={1080} height={1350} defaultProps={{ lang }} />
+        ))}
+      </Folder>
       <Composition
         id="TutorVideo"
         component={TutorVideo}

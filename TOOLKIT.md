@@ -30,4 +30,5 @@ Setup on a fresh machine: `npm install`, and install `ffmpeg` from the OS packag
 Own skills, in `.claude/skills/`:
 
 - `voice-leo`: Leo, English male voice-over (Piper LibriTTS, preset `en-male-narrator`).
-- `voice-truc-ly`: Trúc Ly, Vietnamese female voice-over (VieNeu-TTS "Trúc Ly", preset `vi-truc-ly`), with Whisper checks and retakes.
+- `voice-truc-ly`: Trúc Ly, Vietnamese female voice-over (VieNeu-TTS "Trúc Ly", preset `vi-truc-ly`), with Whisper and CTC checks and retakes.
+- `noi-dung-capo-ai`: daily content workflow for the Capo AI Facebook page (topic, post, Reel, voice check, caption hand-off).
