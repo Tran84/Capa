@@ -1,0 +1,13 @@
+{
+  "s1": "Không cần đi học thêm, con vẫn có gia sư một kèm một. Bạn làm theo bốn bước này với Claude nhé.",
+  "s2": "Bước một. Bố mẹ mở Claude bằng tài khoản của mình, con ngồi bên cạnh trả lời.",
+  "s3": "Bước hai. Dán câu lệnh này vào. Bạn đổi môn và lớp trong ngoặc cho đúng với con. Câu lệnh đầy đủ mình để ở phần mô tả.",
+  "s4": "Bước ba. Claude hỏi từng câu một, con trả lời xong mới có câu tiếp theo.",
+  "s5a": "Con làm sai, Claude chưa đưa đáp án ngay. Nó hỏi ngược lại, gợi ý từng chút, để con tự tìm ra chỗ sai.",
+  "s5b": "Con làm đúng rồi mới sang câu tiếp.",
+  "s6": "Bước bốn. Claude lập lộ trình riêng cho con, chia thành từng bài nhỏ. Làm đúng bài này, mới sang bài mới.",
+  "s7a": "Nhớ hai điều. AI vẫn có lúc sai, nên bố mẹ xem lại đáp án cùng con.",
+  "s7b": "Và đừng gõ tên thật, tên trường, hay gửi ảnh của con.",
+  "s8": "Bạn cũng học được y như vậy. Tiếng Anh, Excel, hay kế toán, chỉ cần đổi môn trong câu lệnh.",
+  "s9": "Hôm nay, thử ba mươi phút cùng con nhé."
+}
